@@ -6,6 +6,7 @@ import { Canvas } from "@react-three/fiber";
 
 import { GraphNodeDetails } from "@/components/hero/GraphNodeDetails";
 import { KnowledgeGraph } from "@/components/hero/KnowledgeGraph";
+import { KnowledgeGraphProjected } from "@/components/hero/KnowledgeGraphProjected";
 import { TwinVoiceControlPill } from "@/components/hero/TwinVoiceControlPill";
 import type { TwinSpeechController } from "@/hooks/useTwinSpeech";
 import {
@@ -14,7 +15,7 @@ import {
   type GraphFocus,
   type GraphNodeId,
 } from "@/data/graph-data";
-import { graphSceneConfig } from "./graph-scene-config";
+import { graphClusters, graphSceneConfig } from "./graph-scene-config";
 import { GraphDragController } from "./graph-drag-state";
 
 const KnowledgeGraphScene = dynamic(
@@ -41,11 +42,9 @@ function supportsEnhancedGraph() {
       window.WebGLRenderingContext &&
         (canvas.getContext("webgl2") || canvas.getContext("webgl")),
     );
-    const hasLimitedConcurrency =
-      typeof navigator.hardwareConcurrency === "number" &&
-      navigator.hardwareConcurrency <= 2;
-
-    return hasWebGL && !hasLimitedConcurrency;
+    // Core count is deliberately not a gate: Safari, Firefox and privacy modes report 2 cores on
+    // capable machines. Weak devices are handled by the frame-rate governor in the scene instead.
+    return hasWebGL;
   } catch {
     return false;
   }
@@ -65,8 +64,12 @@ export function KnowledgeGraph3D({
   const [postProcessing, setPostProcessing] = useState(false);
   const [compact, setCompact] = useState(true);
   const [hoveredId, setHoveredId] = useState<GraphNodeId | null>(null);
+  const [inView, setInView] = useState(true);
+  const [tabVisible, setTabVisible] = useState(true);
+  const [slow, setSlow] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasPointerStart = useRef<{ x: number; y: number } | null>(null);
-  const graphDrag = useRef(new GraphDragController());
+  const graphDrag = useRef(new GraphDragController(graphSceneConfig.restingPitch));
   const graphInteractionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -81,6 +84,8 @@ export function KnowledgeGraph3D({
       setCompact(compact);
       setHighQuality(!compact && (navigator.hardwareConcurrency ?? 4) >= 8 && window.devicePixelRatio <= 2);
       setPostProcessing(!compact);
+      // Low reported core counts start with the cheaper pipeline (no bloom, lower pixel ratio).
+      if ((navigator.hardwareConcurrency ?? 4) <= 2) setSlow(true);
     });
 
     return () => {
@@ -89,6 +94,22 @@ export function KnowledgeGraph3D({
       motionQuery.removeEventListener("change", syncMotionPreference);
     };
   }, []);
+
+  // Pause rendering entirely while the graph is offscreen or the tab is hidden.
+  useEffect(() => {
+    const element = wrapperRef.current;
+    const onVisibility = () => setTabVisible(document.visibilityState === "visible");
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    const observer = typeof IntersectionObserver === "undefined" || !element
+      ? null
+      : new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.01 });
+    if (element && observer) observer.observe(element);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      observer?.disconnect();
+    };
+  }, [renderingMode]);
 
   const highlightedIds = useMemo(
     () => new Set(focus.primaryNodeIds),
@@ -107,7 +128,22 @@ export function KnowledgeGraph3D({
     .map((id) => graphNodes.find((node) => node.id === id)?.label)
     .filter((label) => label !== undefined);
 
+  if (renderingMode === "fallback") {
+    // No WebGL: a Canvas 2D renderer that still projects the true 3D layout.
+    return (
+      <KnowledgeGraphProjected
+        className={className}
+        integrated={integrated}
+        focus={focus}
+        onNodeSelect={onNodeSelect}
+        onFocusClear={onFocusClear}
+        speech={speech}
+      />
+    );
+  }
+
   if (renderingMode !== "webgl") {
+    // Server render and first paint: the lightweight SVG graph.
     return (
       <KnowledgeGraph
         className={className}
@@ -125,6 +161,7 @@ export function KnowledgeGraph3D({
       className={`${integrated ? "hero-graph-scene relative isolate min-h-80 overflow-hidden" : "graph-shell relative isolate min-h-80 overflow-hidden rounded-[var(--radius-panel)] border border-panel-border bg-panel-muted"} ${className}`}
       role="group"
       aria-label="Interactive three-dimensional knowledge graph. Select a node for details."
+      ref={wrapperRef}
     >
       {!integrated && <div className="absolute inset-x-4 top-4 z-20 flex items-center justify-between font-display text-[0.5625rem] uppercase tracking-[0.18em] text-muted-foreground">
         <span>SYS / 01 · 3D</span>
@@ -136,11 +173,10 @@ export function KnowledgeGraph3D({
 
       <div
         ref={graphInteractionRef}
-        className={`neural-field-shell absolute inset-0 cursor-grab ${integrated ? "hero-neural-canvas" : "top-10 h-[calc(100%-10.5rem)]"}`}
+        className={`neural-field-shell absolute inset-0 cursor-grab touch-pan-y ${integrated ? "hero-neural-canvas" : "top-10 h-[calc(100%-10.5rem)]"}`}
         onPointerDownCapture={(event) => {
           graphDrag.current.start(event.pointerId, event.clientX, event.clientY, event.timeStamp);
           event.currentTarget.style.cursor = "grabbing";
-          event.currentTarget.style.touchAction = "none";
         }}
         onPointerMove={(event) => {
           graphDrag.current.move(event.pointerId, event.clientX, event.clientY, event.timeStamp);
@@ -152,31 +188,30 @@ export function KnowledgeGraph3D({
           if (!graphDrag.current.end(event.pointerId)) return;
           if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
           event.currentTarget.style.cursor = "grab";
-          event.currentTarget.style.touchAction = "auto";
         }}
         onPointerCancel={(event) => {
           graphDrag.current.cancel();
           event.currentTarget.style.cursor = "grab";
-          event.currentTarget.style.touchAction = "auto";
         }}
         onPointerLeave={(event) => {
           if (!graphDrag.current.active || event.currentTarget.hasPointerCapture(event.pointerId)) return;
           graphDrag.current.cancel();
           event.currentTarget.style.cursor = "grab";
-          event.currentTarget.style.touchAction = "auto";
         }}
         onLostPointerCapture={() => {
           graphDrag.current.cancel();
           graphInteractionRef.current?.style.setProperty("cursor", "grab");
-          graphInteractionRef.current?.style.setProperty("touch-action", "auto");
         }}
       >
         <Canvas
           camera={{
             fov: graphSceneConfig.camera.fieldOfView,
-            position: graphSceneConfig.camera.position,
+            position: [0, 0, graphSceneConfig.camera.distance],
+            near: 0.5,
+            far: 40,
           }}
-          dpr={graphSceneConfig.pixelRatio}
+          frameloop={inView && tabVisible ? "always" : "never"}
+          dpr={compact || slow ? graphSceneConfig.compactPixelRatio : graphSceneConfig.pixelRatio}
           gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
           onCreated={({ gl }) => { gl.toneMappingExposure = 0.92; }}
           onPointerDown={(event) => { canvasPointerStart.current = { x: event.clientX, y: event.clientY }; }}
@@ -188,13 +223,14 @@ export function KnowledgeGraph3D({
           }}
         >
           <color attach="background" args={[graphSceneConfig.colors.background]} />
-          <fog attach="fog" args={[graphSceneConfig.colors.background, 5.8, 10]} />
           <KnowledgeGraphScene
             focusedId={hoveredId ?? persistentFocusId}
             highlightedIds={highlightedIds}
             compact={compact}
             highQuality={highQuality}
-            postProcessing={postProcessing}
+            postProcessing={postProcessing && !slow}
+            maxLabels={compact ? 6 : 11}
+            onSlowFrames={() => setSlow(true)}
             dragState={graphDrag}
             reducedMotion={reducedMotion}
             relatedIds={relatedIds}
@@ -223,6 +259,17 @@ export function KnowledgeGraph3D({
       </div>
 
       <TwinVoiceControlPill speech={speech} />
+
+      {integrated && (
+        <ul className="pointer-events-none absolute bottom-3 left-[10%] z-10 hidden gap-x-4 gap-y-1 font-display text-[0.5rem] uppercase tracking-[0.14em] text-muted-foreground md:flex md:flex-wrap" aria-label="Graph clusters">
+          {graphClusters.map((cluster) => (
+            <li key={cluster.id} className="flex items-center gap-1.5">
+              <span className="size-1.5 rounded-full" style={{ background: cluster.color, boxShadow: `0 0 8px ${cluster.color}` }} />
+              {cluster.label}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {(!integrated || selectedNode) && <div className={`${integrated ? "pointer-events-none absolute bottom-4 left-1/2 z-20 w-[min(25rem,90%)] -translate-x-1/2" : "absolute inset-x-0 bottom-0 z-20"}`}>
         {!integrated && <div className="flex items-center justify-between px-4 pb-2 font-display text-[0.5rem] uppercase tracking-[0.14em] text-muted-foreground">

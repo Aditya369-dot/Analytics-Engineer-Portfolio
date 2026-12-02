@@ -7,10 +7,14 @@ export class GraphDragController {
   private lastX = 0;
   private lastY = 0;
   private lastTime = 0;
-  private pitchValue = 0;
+  private pitchValue: number;
   private yawValue = 0;
   private velocityPitch = 0;
   private velocityYaw = 0;
+
+  constructor(initialPitch = 0) {
+    this.pitchValue = initialPitch;
+  }
 
   get active() { return this.activeValue; }
   get didDrag() { return this.didDragValue; }

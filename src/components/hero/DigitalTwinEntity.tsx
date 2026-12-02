@@ -77,6 +77,8 @@ const fragmentShader = `
     float eyeMask = max(1.0 - smoothstep(0.72, 1.0, length(leftEye)), 1.0 - smoothstep(0.72, 1.0, length(rightEye)));
     color.rgb = mix(color.rgb, vec3(0.11, 0.055, 0.04), eyeMask * blink * 0.82);
     gl_FragColor = vec4(color.rgb, color.a * mask * entityOpacity);
+    // Converts to the output colour space when drawing straight to the screen (no post-processing).
+    #include <colorspace_fragment>
   }
 `;
 
