@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { fdePostings, fdeSkills } from "@/data/fde-skills";
-import { Container } from "@/components/ui/Container";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 
 function StatusPill({ status }: { status: "shown" | "growing" }) {
   return status === "shown" ? (
@@ -45,33 +43,5 @@ export function SkillsList({ detailed = false }: { detailed?: boolean }) {
         </li>
       ))}
     </ol>
-  );
-}
-
-export function Skills() {
-  return (
-    <section id="skills" aria-labelledby="skills-heading" className="scroll-mt-24 border-t border-panel-border/50 py-16 sm:py-20">
-      <Container>
-        <div className="flex flex-col justify-between gap-4 border-b border-panel-border pb-7 sm:flex-row sm:items-end">
-          <div>
-            <SectionLabel>Skills FDE teams hire for</SectionLabel>
-            <h2 id="skills-heading" className="mt-3 font-display text-3xl font-semibold uppercase tracking-[-0.04em] text-foreground sm:text-4xl">
-              Skills, with proof
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-right">
-            The 12 skills that come up most in {fdePostings.length} current forward deployed engineer postings, each linked to where this site shows it. Gaps are marked as growing.
-          </p>
-        </div>
-        <div className="mt-8">
-          <SkillsList />
-        </div>
-        <p className="mt-6 text-sm text-muted-foreground">
-          <Link href="/skills" className="text-accent-cyan hover:underline">See the full mapping and the job postings it comes from →</Link>
-          <span className="mx-2" aria-hidden="true">·</span>
-          <Link href="/#tech-stack" className="text-accent-cyan hover:underline">Tech stack →</Link>
-        </p>
-      </Container>
-    </section>
   );
 }

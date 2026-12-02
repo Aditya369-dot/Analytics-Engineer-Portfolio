@@ -95,6 +95,16 @@ export type Project = {
   visual: ProjectVisual;
   /** One or two sentences for the home-page card. */
   summary: string;
+  /** Home-page showcase: short name, one-line outcome, 2-3 short facts. */
+  showcase: {
+    name: string;
+    kind: string;
+    outcome: string;
+    points: readonly string[];
+    image?: { src: string; alt: string; frameLabel: string };
+    phones?: readonly { src: string; alt: string }[];
+    primary?: ProjectLink;
+  };
   tags: readonly string[];
   /** Links shown on the card and on the case-study page. */
   links: readonly ProjectLink[];
@@ -138,6 +148,22 @@ export const projects: readonly Project[] = [
     visual: "utility",
     summary:
       "A live demo that spots work orders likely to go over budget, explains why with sources, and lets a person approve the next step. Built end to end on synthetic (made-up) data; no real utility uses it.",
+    showcase: {
+      name: "AtlasOps",
+      kind: "Utility operations demo",
+      outcome: "Flags work orders likely to go over budget, shows why, and lets a person approve the fix.",
+      points: [
+        "Live on 5,000 synthetic work orders.",
+        "Risk model, cited AI investigations and an audited approval step.",
+        "Synthetic data only. No real utility uses it.",
+      ],
+      image: {
+        src: "/projects/atlasops/overview.png",
+        alt: "AtlasOps overview screen: high-risk work orders, cost variance and the work-order queue, on synthetic data",
+        frameLabel: "atlasops · live demo",
+      },
+      primary: { label: "Live demo", href: atlasOpsApp, external: true },
+    },
     tags: ["Next.js", "FastAPI", "Supabase", "dbt", "ML", "RAG"],
     links: [
       { label: "Live demo", href: atlasOpsApp, external: true },
@@ -300,6 +326,22 @@ export const projects: readonly Project[] = [
     visual: "dispatch",
     summary:
       "A dispatch app for small trucking companies. Owners assign loads, and drivers see their next step and upload paperwork from their phone, in English or Spanish. Live in a pilot with its first customer.",
+    showcase: {
+      name: "SnapDispatch",
+      kind: "Trucking dispatch app",
+      outcome: "Owners assign loads. Drivers see their next step and send paperwork from their phone.",
+      points: [
+        "Live pilot with a local trucking company, its first customer.",
+        "Owner and driver apps, in English and Spanish.",
+        "Results not measured yet. Tracking starts in the pilot.",
+      ],
+      phones: [
+        { src: "/projects/snapdispatch/driver-01-today.png", alt: "Driver screen: today's load with an Accept button" },
+        { src: "/projects/snapdispatch/owner-02-trucks.png", alt: "Owner screen: trucks on the road with route progress" },
+        { src: "/projects/snapdispatch/driver-03-upload-papers.png", alt: "Driver screen: upload bill of lading and proof of delivery" },
+      ],
+      primary: { label: "Demo on request", href: demoRequest },
+    },
     tags: ["Next.js", "Supabase", "Vercel", "Mobile-first", "EN / ES"],
     links: [
       { label: "Demo on request", href: demoRequest },
@@ -431,6 +473,12 @@ export const projects: readonly Project[] = [
     accent: "blue",
     visual: "gtm",
     summary: "A go-to-market engineering project, in build now. The case study will be published when it ships.",
+    showcase: {
+      name: "GTM Project",
+      kind: "Go-to-market build",
+      outcome: "A go-to-market engineering project, being built now.",
+      points: ["Scope is being set.", "The case study goes up when it ships, with real results only."],
+    },
     tags: ["GTM", "In build"],
     links: [],
     caseStudy: emptyCaseStudy(
@@ -446,6 +494,13 @@ export const projects: readonly Project[] = [
     accent: "magenta",
     visual: "tbd",
     summary: "The next forward deployed project. Details will be published once it is scoped and underway.",
+    showcase: {
+      name: "Project 04",
+      kind: "Next deployment",
+      outcome: "An open slot for the next real forward deployed project.",
+      points: ["Got a messy process worth fixing?", "This slot could be yours."],
+      primary: { label: "Pitch a project", href: `mailto:${contactEmail}?subject=${encodeURIComponent("Project idea")}` },
+    },
     tags: ["Coming soon"],
     links: [],
     caseStudy: emptyCaseStudy(

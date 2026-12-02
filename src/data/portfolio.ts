@@ -3,8 +3,6 @@ import { contactEmail, githubProfile } from "@/data/projects";
 export const portfolioNavigation = [
   { label: "Home", href: "/#home" },
   { label: "Projects", href: "/#projects" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Career", href: "/#career" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ] as const;
@@ -87,23 +85,10 @@ export const careerMilestones = [
 ] as const;
 
 export const aboutContent = {
-  label: "About / Operating principles",
-  titleLead: "Learn the work. Ship the fix.",
-  titleAccent: "Keep it honest.",
-  bio: [
-    "I’m Aditya Bholla. I’ve worked in data and analytics roles at Pro Football Focus, CapMetro and PG&E, building reports, data pipelines and an AI analytics assistant. Along the way I learned that a dashboard on its own rarely changes how people work.",
-    "So now I work as a forward deployed engineer: I learn how a team really works, build the smallest tool that fixes the biggest headache, and stay until it runs in daily use. My first real deployment is SnapDispatch, a dispatch app in a pilot with a local trucking company. AtlasOps is a demo I built on synthetic data to show the same approach for operations teams.",
-  ],
-  principles: ["Learn the work first", "Ship small, ship real", "Only honest numbers"],
+  label: "About",
+  title: "Data and analytics background. Now shipping full solutions.",
+  bio: "Since 2020 I’ve worked in data roles at Pro Football Focus, CapMetro and PG&E. Now I work as a forward deployed engineer: I learn the work, build the fix and keep it running.",
 } as const;
-
-// Repository-grounded career facts only. Replace with verified impact metrics in task 4.1.
-export const impactMetrics = [
-  { value: "2020", label: "Career foundation", detail: "First documented BI role" },
-  { value: "05", label: "Career milestones", detail: "From BI to future platforms" },
-  { value: "04", label: "Discipline stages", detail: "Analysis through applied AI" },
-  { value: "03", label: "Career sectors", detail: "Sports · transit · utilities" },
-] as const;
 
 export const techStack = [
   { category: "Languages", items: ["Python", "TypeScript", "SQL"] },
@@ -115,8 +100,7 @@ export const techStack = [
 export const contactContent = {
   label: "Start a conversation",
   title: "Got a messy process worth fixing? Let’s talk.",
-  description:
-    "I’m open to forward deployed engineering roles and to small pilot projects where a team needs software that fits how they actually work. Email is the fastest way to reach me.",
+  description: "Open to forward deployed roles and small pilot projects. Email is fastest.",
   cta: { label: "Email me", href: portfolioLinks.email },
 } as const;
 

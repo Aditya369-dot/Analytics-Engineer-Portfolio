@@ -24,7 +24,7 @@ export default function SkillsPage() {
       <main id="main-content" className="relative">
         <Container className="max-w-[64rem] py-10 sm:py-14">
           <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
-            <Link href="/#skills" className="hover:text-accent-cyan">← Back to home</Link>
+            <Link href="/#about" className="hover:text-accent-cyan">← Back to home</Link>
           </nav>
           <SectionLabel className="mt-6">Skills FDE teams hire for</SectionLabel>
           <h1 className="mt-3 font-display text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1] tracking-[-0.045em] text-foreground">

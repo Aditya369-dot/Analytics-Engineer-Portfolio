@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { projects, statusLabels, type Project, type ProjectAccent, type ProjectStatus } from "@/data/projects";
+import { projects, statusLabels, type Project, type ProjectAccent, type ProjectLink, type ProjectStatus } from "@/data/projects";
+import { fdeSteps } from "@/data/portfolio";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { ProjectLinkList } from "@/components/case-study/ProjectLinkList";
 
 export const accentStyles: Record<ProjectAccent, { line: string; glow: string; text: string; border: string; stroke: string }> = {
   violet: {
@@ -50,91 +52,158 @@ export function StatusBadge({ status }: { status: ProjectStatus }) {
   );
 }
 
-function ProjectVisual({ project }: { project: Project }) {
-  const accent = accentStyles[project.accent];
-
+function BrowserFrame({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="project-visual relative h-40 overflow-hidden border-b border-panel-border bg-panel-muted" aria-hidden="true">
-      <div className={`absolute left-1/2 top-1/2 size-32 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl ${accent.glow}`} />
-      <div className="absolute inset-x-5 top-5 font-display text-[0.625rem] uppercase tracking-[0.18em] text-muted-foreground">
-        Project / {project.number}
+    <div className="overflow-hidden rounded-xl border border-panel-border bg-background shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
+      <div className="flex items-center gap-3 border-b border-panel-border bg-panel-muted px-3 py-2">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="size-2.5 rounded-full bg-red-400/80" />
+          <span className="size-2.5 rounded-full bg-amber-300/80" />
+          <span className="size-2.5 rounded-full bg-emerald-400/80" />
+        </span>
+        <span className="min-w-0 truncate rounded-md border border-panel-border bg-panel px-2 py-0.5 font-display text-[0.625rem] tracking-[0.08em] text-muted-foreground">
+          {label}
+        </span>
       </div>
-
-      {project.visual === "utility" && (
-        <div className="absolute inset-x-6 bottom-6 grid grid-cols-5 items-end gap-2">
-          {[42, 68, 52, 86, 64].map((height, index) => (
-            <span key={height} className="relative block h-20 border-b border-panel-border">
-              <span className={`absolute inset-x-0 bottom-0 border-t ${accent.line}`} style={{ height: `${height}%`, opacity: 0.25 + index * 0.12 }} />
-            </span>
-          ))}
-        </div>
-      )}
-
-      {project.visual === "dispatch" && (
-        <svg className="absolute inset-x-6 bottom-6 h-20 w-[calc(100%-3rem)]" viewBox="0 0 260 80" preserveAspectRatio="none">
-          <path d="M8 62 C 70 62, 70 22, 130 22 S 190 58, 252 18" fill="none" stroke={accent.stroke} strokeWidth="2" strokeDasharray="6 6" />
-          {[[8, 62], [130, 22], [252, 18]].map(([x, y]) => (
-            <circle key={x} cx={x} cy={y} r="5" fill="var(--color-background)" stroke={accent.stroke} strokeWidth="2" />
-          ))}
-        </svg>
-      )}
-
-      {project.visual === "gtm" && (
-        <svg className="absolute inset-x-10 bottom-5 h-24 w-[calc(100%-5rem)]" viewBox="0 0 200 96" preserveAspectRatio="none">
-          {[0, 1, 2, 3].map((row) => (
-            <rect key={row} x={row * 16} y={row * 22 + 4} width={200 - row * 32} height="16" rx="3" fill={accent.stroke} opacity={0.18 + row * 0.14} />
-          ))}
-        </svg>
-      )}
-
-      {project.visual === "tbd" && (
-        <div className="absolute inset-x-6 bottom-6 top-12 grid place-items-center rounded-lg border border-dashed border-panel-border">
-          <span className="font-display text-3xl font-semibold text-muted-foreground/60">?</span>
-        </div>
-      )}
+      {children}
     </div>
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function PlaceholderArt({ project }: { project: Project }) {
   const accent = accentStyles[project.accent];
-  const caseStudyHref = `/projects/${project.slug}`;
+  return (
+    <div className="project-visual relative grid aspect-[16/10] place-items-center overflow-hidden" aria-hidden="true">
+      <div className={`absolute left-1/2 top-1/2 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl ${accent.glow}`} />
+      {project.visual === "gtm" ? (
+        <svg className="relative h-1/2 w-2/3" viewBox="0 0 200 96" preserveAspectRatio="none">
+          {[0, 1, 2, 3].map((row) => (
+            <rect key={row} x={row * 16} y={row * 22 + 4} width={200 - row * 32} height="16" rx="3" fill={accent.stroke} opacity={0.18 + row * 0.14} />
+          ))}
+        </svg>
+      ) : (
+        <div className="relative grid size-28 place-items-center rounded-2xl border-2 border-dashed border-panel-border font-display text-5xl font-semibold text-muted-foreground/60">
+          ?
+        </div>
+      )}
+      <span className="absolute bottom-4 left-4 rounded-full border border-panel-border bg-panel/80 px-3 py-1 font-display text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+        In build
+      </span>
+    </div>
+  );
+}
+
+function ShowcaseVisual({ project }: { project: Project }) {
+  const { image, phones } = project.showcase;
+  if (image) {
+    return (
+      <BrowserFrame label={image.frameLabel}>
+        <Image src={image.src} alt={image.alt} width={1440} height={900} sizes="(min-width: 1024px) 58vw, 100vw" className="block h-auto w-full" />
+      </BrowserFrame>
+    );
+  }
+  if (phones) {
+    return (
+      <BrowserFrame label="snapdispatch · owner + driver">
+        <div className="project-visual relative flex aspect-[16/10] items-center justify-center gap-[3%] overflow-hidden px-[5%]">
+          <div className="absolute left-1/2 top-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan/15 blur-3xl" aria-hidden="true" />
+          {phones.map((phone, index) => (
+            <Image
+              key={phone.src}
+              src={phone.src}
+              alt={phone.alt}
+              width={780}
+              height={1688}
+              sizes="(min-width: 1024px) 16vw, 28vw"
+              className={`relative h-[88%] w-auto rounded-[1.1rem] border border-panel-border shadow-[0_20px_40px_-20px_rgba(0,0,0,0.9)] ${index === 1 ? "" : "translate-y-[4%] opacity-90"}`}
+            />
+          ))}
+        </div>
+      </BrowserFrame>
+    );
+  }
+  return (
+    <BrowserFrame label={`${project.showcase.name.toLowerCase()} · coming soon`}>
+      <PlaceholderArt project={project} />
+    </BrowserFrame>
+  );
+}
+
+function ActionLink({ link, primary }: { link: ProjectLink; primary?: boolean }) {
+  const base = "inline-flex min-h-11 items-center justify-center rounded-lg border px-4 font-display text-xs font-semibold uppercase tracking-[0.1em] transition-colors";
+  const style = primary
+    ? "border-accent-violet bg-accent-violet text-white hover:bg-accent-violet-bright"
+    : "border-panel-border bg-panel text-foreground hover:border-accent-cyan hover:text-accent-cyan";
+  if (!link.href) return null;
+  if (link.href.startsWith("/")) {
+    return (
+      <Link href={link.href} className={`${base} ${style}`}>
+        {link.label} <span className="ml-1.5" aria-hidden="true">→</span>
+      </Link>
+    );
+  }
+  return (
+    <a href={link.href} className={`${base} ${style}`} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {link.label}
+      {link.external && (
+        <>
+          <span className="ml-1.5" aria-hidden="true">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </>
+      )}
+    </a>
+  );
+}
+
+function Showcase({ project, index }: { project: Project; index: number }) {
+  const accent = accentStyles[project.accent];
   const isDraft = project.caseStudy.draft === true;
+  const { showcase } = project;
+  const github = project.links.find((link) => link.label === "GitHub");
+  const caseStudy: ProjectLink = { label: isDraft ? "Case study outline" : "Case study", href: `/projects/${project.slug}` };
+  const actions: ProjectLink[] = isDraft
+    ? showcase.primary ? [showcase.primary] : [caseStudy]
+    : [caseStudy, ...(showcase.primary ? [showcase.primary] : []), ...(github ? [github] : [])];
 
   return (
     <article
-      className={`group relative flex min-w-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border bg-panel transition-[border-color,transform] duration-200 hover:-translate-y-1 ${isDraft ? "border-dashed border-panel-border" : "border-panel-border"} ${accent.border}`}
       aria-labelledby={`project-${project.slug}-title`}
+      className={`grid min-w-0 items-center gap-6 rounded-[var(--radius-panel)] border bg-panel/60 p-4 sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8 ${isDraft ? "border-dashed border-panel-border" : "border-panel-border"}`}
     >
-      <ProjectVisual project={project} />
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-3">
-          <p className={`font-display text-xs font-semibold tracking-[0.18em] ${accent.text}`}>/{project.number}</p>
+      <div className={`min-w-0 lg:col-span-7 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+        <ShowcaseVisual project={project} />
+      </div>
+      <div className="min-w-0 lg:col-span-5">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className={`font-display text-xs font-semibold tracking-[0.18em] ${accent.text}`}>/{project.number}</span>
           <StatusBadge status={project.status} />
+          <span className="font-display text-[0.625rem] uppercase tracking-[0.16em] text-muted-foreground">{showcase.kind}</span>
         </div>
-        <h3 id={`project-${project.slug}-title`} className="mt-3 font-display text-xl font-semibold leading-tight tracking-[-0.025em] text-foreground">
-          {project.title}
+        <h3 id={`project-${project.slug}-title`} className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
+          {showcase.name}
         </h3>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">{project.summary}</p>
-
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
-          {project.tags.map((tag) => (
-            <li key={tag} className="rounded-md border border-panel-border bg-panel-muted px-2.5 py-1 font-display text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">
-              {tag}
+        <p className="mt-3 text-lg leading-7 text-foreground/90">{showcase.outcome}</p>
+        <ul className="mt-4 space-y-1.5">
+          {showcase.points.map((point) => (
+            <li key={point} className="flex gap-2 text-sm leading-6 text-muted-foreground">
+              <span className={`mt-2.5 size-1 shrink-0 rounded-full ${accent.line}`} aria-hidden="true" />
+              {point}
             </li>
           ))}
         </ul>
-
-        <div className="mt-auto border-t border-panel-border/70 pt-5">
-          {project.links.length > 0 && <ProjectLinkList links={project.links} compact />}
-          <Link
-            href={caseStudyHref}
-            className={`mt-4 flex min-h-11 items-center justify-between font-display text-xs font-semibold uppercase tracking-[0.12em] ${accent.text}`}
-          >
-            {isDraft ? "Case study outline" : "Read the case study"}
-            <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-            <span className="sr-only">: {project.title}</span>
-          </Link>
+        {!isDraft && (
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${showcase.name} technologies`}>
+            {project.tags.map((tag) => (
+              <li key={tag} className="rounded-md border border-panel-border bg-panel-muted px-2.5 py-1 font-display text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="mt-6 flex flex-wrap gap-3">
+          {actions.map((link, i) => (
+            <ActionLink key={link.label} link={link} primary={i === 0} />
+          ))}
         </div>
       </div>
     </article>
@@ -146,21 +215,24 @@ export function Projects() {
     <section id="projects" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
       <span id="architecture" className="block scroll-mt-24" aria-hidden="true" />
       <Container>
-        <div className="flex flex-col justify-between gap-4 border-b border-panel-border pb-7 sm:flex-row sm:items-end">
-          <div>
-            <SectionLabel>Projects</SectionLabel>
-            <h2 className="mt-3 font-display text-3xl font-semibold uppercase tracking-[-0.04em] text-foreground sm:text-4xl">
-              Case Studies
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-right">
-            What I’ve built, and what’s in progress. Each case study shows the problem, the limits I worked within, what I shipped and honest results.
-          </p>
+        <div className="mx-auto max-w-3xl text-center">
+          <SectionLabel>Projects</SectionLabel>
+          <h2 className="mt-4 font-display text-[clamp(1.75rem,4vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.04em] text-foreground">
+            I learn how a team works, then ship the fix end to end. Here are four projects.
+          </h2>
+          <ol className="mt-6 flex flex-wrap justify-center gap-2" aria-label={fdeSteps.label}>
+            {fdeSteps.steps.map((step, index) => (
+              <li key={step.title} className="inline-flex items-center gap-2 rounded-full border border-panel-border bg-panel px-3 py-1.5 text-xs text-muted-foreground">
+                <span className="grid size-5 place-items-center rounded-full bg-accent-violet/20 font-display text-[0.625rem] font-semibold text-violet-200" aria-hidden="true">{index + 1}</span>
+                {step.title}
+              </li>
+            ))}
+          </ol>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+        <div className="mt-12 grid gap-6 lg:gap-8">
+          {projects.map((project, index) => (
+            <Showcase key={project.slug} project={project} index={index} />
           ))}
         </div>
       </Container>
