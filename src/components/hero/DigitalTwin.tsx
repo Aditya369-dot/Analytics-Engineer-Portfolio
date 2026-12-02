@@ -11,7 +11,7 @@ import type { TwinSpeechController } from "@/hooks/useTwinSpeech";
 import type { DigitalTwinNarration as DigitalTwinNarrationState } from "@/types/digital-twin-chat";
 import type { KnowledgeItemId } from "@/data/knowledge";
 
-const initialGreeting = "Hey there, good to see you here. Ask me about AtlasOps, SnapDispatch or how I work with operators.";
+const initialGreeting = "Hey there, good to see you here. Ask me about SnapDispatch, AtlasOps or what a forward deployed engineer does.";
 
 type TwinMessage =
   | { role: "user"; id: string; content: string }

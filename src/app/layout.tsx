@@ -6,7 +6,7 @@ const siteUrl = new URL("https://www.snapbiz.ai");
 
 const siteTitle = "Aditya Bholla | Forward Deployed Engineer";
 const siteDescription =
-  "Aditya Bholla embeds with operators and ships data, AI and automation into production. Case studies: AtlasOps utility operations intelligence and SnapDispatch freight dispatch.";
+  "Forward deployed engineer. I ship end-to-end solutions, from messy data to production. Case studies: SnapDispatch, a dispatch app in a pilot with a trucking company, and AtlasOps, a synthetic-data operations demo.";
 
 const inter = Inter({
   subsets: ["latin"],

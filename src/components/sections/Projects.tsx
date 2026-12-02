@@ -148,13 +148,13 @@ export function Projects() {
       <Container>
         <div className="flex flex-col justify-between gap-4 border-b border-panel-border pb-7 sm:flex-row sm:items-end">
           <div>
-            <SectionLabel>Forward deployed work</SectionLabel>
+            <SectionLabel>Projects</SectionLabel>
             <h2 className="mt-3 font-display text-3xl font-semibold uppercase tracking-[-0.04em] text-foreground sm:text-4xl">
               Case Studies
             </h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-muted-foreground sm:text-right">
-            Systems I scoped, built and deployed. Each case study covers the problem, the constraints, the decisions and honest results.
+            What I’ve built, and what’s in progress. Each case study shows the problem, the limits I worked within, what I shipped and honest results.
           </p>
         </div>
 

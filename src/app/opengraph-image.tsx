@@ -21,11 +21,11 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, color: "#22d3ee", textTransform: "uppercase" }}>
-          Forward deployed engineer · Data × AI
+          Forward deployed engineer
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 76, fontWeight: 700, lineHeight: 1.02, textTransform: "uppercase" }}>
-          <span>I embed with operators</span>
-          <span style={{ color: "#a78bfa" }}>and ship AI to production.</span>
+          <span>I ship end-to-end solutions,</span>
+          <span style={{ color: "#a78bfa" }}>from messy data to production.</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#9ba3b7" }}>
           <span>Aditya Bholla</span>

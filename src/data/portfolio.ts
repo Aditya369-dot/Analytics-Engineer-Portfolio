@@ -3,9 +3,9 @@ import { contactEmail, githubProfile } from "@/data/projects";
 export const portfolioNavigation = [
   { label: "Home", href: "/#home" },
   { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
   { label: "Career", href: "/#career" },
   { label: "About", href: "/#about" },
-  { label: "Tech Stack", href: "/#tech-stack" },
   { label: "Contact", href: "/#contact" },
 ] as const;
 
@@ -18,14 +18,14 @@ export const portfolioLinks = {
 } as const;
 
 export const heroContent = {
-  eyebrow: "Forward deployed engineer · Data × AI",
-  titleLines: ["I embed with", "operators"],
-  titleAccentLines: ["and ship AI", "to production."],
+  eyebrow: "Forward deployed engineer",
+  titleLines: ["I ship", "end-to-end", "solutions,"],
+  titleAccentLines: ["from messy data", "to production."],
   description:
-    "Analytics engineer turned forward deployed engineer. I sit with trucking and utility operators, wire up their messy data, and deploy data, AI and automation they actually use.",
-  status: "Open to forward deployed roles and pilot engagements",
+    "I sit with the people doing the work, find where data and processes break, and build the data, AI and automation tools they actually use. I own it from the first conversation to production.",
+  status: "Open to forward deployed roles and pilot projects",
   actions: {
-    primary: { label: "Read the case studies", href: "/#projects" },
+    primary: { label: "See my work", href: "/#projects" },
     secondary: { label: "AtlasOps live demo", href: "https://atlasops-utility-operational-intell.vercel.app" },
   },
 } as const;
@@ -34,7 +34,7 @@ export const digitalTwinContent = {
   title: "Digital Twin",
   status: "Grounded mode",
   description: "Answers only from curated portfolio sources",
-  traits: ["Embeds with operators", "Ships to production", "Measures honestly"],
+  traits: ["Learns the work", "Ships end to end", "Honest numbers"],
 } as const;
 
 export const socialLinks = [
@@ -80,7 +80,7 @@ export const careerMilestones = [
     year: "2026+",
     role: "Forward Deployed Engineering",
     employer: "SnapBiz · SnapDispatch pilot",
-    stage: "Deployed Data + AI Systems",
+    stage: "Shipping with real customers",
     accent: "future",
     level: 240,
   },
@@ -88,13 +88,13 @@ export const careerMilestones = [
 
 export const aboutContent = {
   label: "About / Operating principles",
-  titleLead: "Embed. Scope. Ship.",
-  titleAccent: "Measure honestly.",
+  titleLead: "Learn the work. Ship the fix.",
+  titleAccent: "Keep it honest.",
   bio: [
-    "I’m Aditya Bholla. I started in business intelligence and analytics engineering across sports, transit and utility operations, where I learned that a dashboard is not the finish line.",
-    "Now I work the way a forward deployed engineer does: sit with the operator, find the real constraint, ship something small into production, measure it, and write down what I decided and what I left out. SnapDispatch, my dispatch app for local trucking companies, is in a pilot with its first customer.",
+    "I’m Aditya Bholla. I’ve worked in data and analytics roles at Pro Football Focus, CapMetro and PG&E, building reports, data pipelines and an AI analytics assistant. Along the way I learned that a dashboard on its own rarely changes how people work.",
+    "So now I work as a forward deployed engineer: I learn how a team really works, build the smallest tool that fixes the biggest headache, and stay until it runs in daily use. My first real deployment is SnapDispatch, a dispatch app in a pilot with a local trucking company. AtlasOps is a demo I built on synthetic data to show the same approach for operations teams.",
   ],
-  principles: ["Customer-embedded", "Production-minded", "Evidence over claims"],
+  principles: ["Learn the work first", "Ship small, ship real", "Only honest numbers"],
 } as const;
 
 // Repository-grounded career facts only. Replace with verified impact metrics in task 4.1.
@@ -114,8 +114,17 @@ export const techStack = [
 
 export const contactContent = {
   label: "Start a conversation",
-  title: "Have an operations problem worth shipping? Let’s talk.",
+  title: "Got a messy process worth fixing? Let’s talk.",
   description:
-    "I’m open to forward deployed engineering roles and to pilot engagements where data, AI or automation needs to reach real operators. Email is the fastest way to reach me.",
+    "I’m open to forward deployed engineering roles and to small pilot projects where a team needs software that fits how they actually work. Email is the fastest way to reach me.",
   cta: { label: "Email me", href: portfolioLinks.email },
+} as const;
+
+export const fdeSteps = {
+  label: "What a forward deployed engineer does",
+  steps: [
+    { title: "Embed and learn the work", text: "Sit with the team, see how the work really gets done, and find what costs them the most time or money." },
+    { title: "Build the smallest useful fix", text: "Pick the one problem worth solving first and build a simple tool people can use right away." },
+    { title: "Ship it and keep it running", text: "Put it into daily use, check that it actually helped, and keep it working after launch." },
+  ],
 } as const;

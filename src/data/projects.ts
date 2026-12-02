@@ -137,7 +137,7 @@ export const projects: readonly Project[] = [
     accent: "violet",
     visual: "utility",
     summary:
-      "A deployed work-order intelligence platform: dbt marts, an ML cost-overrun risk model, grounded AI investigations and human-approved actions. Runs on synthetic data, live on Vercel and Supabase.",
+      "A live demo that spots work orders likely to go over budget, explains why with sources, and lets a person approve the next step. Built end to end on synthetic (made-up) data; no real utility uses it.",
     tags: ["Next.js", "FastAPI", "Supabase", "dbt", "ML", "RAG"],
     links: [
       { label: "Live demo", href: atlasOpsApp, external: true },
@@ -146,22 +146,22 @@ export const projects: readonly Project[] = [
       { label: "API status", href: `${atlasOpsApi}/ready`, external: true },
     ],
     caseStudy: {
-      headline: "From messy work-order data to a governed decision workflow",
+      headline: "Catching over-budget work orders before the money is spent",
       intro:
-        "AtlasOps is a reference build of a utility operations intelligence platform. It flags work orders likely to overrun cost, explains why with cited evidence, and lets an analyst approve or reject a recommended action. Every record is synthetic: it contains no employer or customer data.",
+        "AtlasOps is a demo I built end to end to show how I would tackle a common operations problem: jobs that run over budget. It flags the risky work orders, explains why with sources, and lets a person approve or reject the next step. All of the data is synthetic. It contains no employer or customer data, and no real utility has used it.",
       facts: [
-        { label: "Status", value: "Live, synthetic data" },
+        { label: "Status", value: "Live demo, synthetic data" },
         { label: "Role", value: "Solo: data, ML, API, AI and frontend" },
         { label: "Stack", value: "Next.js · FastAPI · Supabase Postgres · dbt · scikit-learn · pgvector" },
         { label: "Hosting", value: "Vercel (web + API) · Supabase (Postgres)" },
       ],
       problem: {
         customer:
-          "A fictional utility operations team. The scenario is modeled on the kind of work-order cost reviews common in utility analytics, but no real organization or data is involved.",
+          "No real customer. The user is a fictional utility operations team, invented so the whole approach could be built and tested end to end.",
         problem:
-          "Analysts find out a work order went over budget after the money is spent. They need to see which open work orders are likely to overrun, understand why, and record what they decided.",
+          "Teams often find out a job went over budget after the money is spent. The demo shows which open work orders are likely to overrun, why, and lets someone record what they decided.",
         baseline:
-          "The usual baseline is a periodic report of high-cost work orders that someone investigates by hand, with no shared record of the decision.",
+          "The typical starting point is a periodic report of expensive work orders that someone checks by hand, with no shared record of the decision. This is an assumption for the demo, not a measured baseline.",
       },
       constraints: [
         "Synthetic data only. The generator is reproducible so the whole database can be rebuilt from code.",
@@ -299,7 +299,7 @@ export const projects: readonly Project[] = [
     accent: "cyan",
     visual: "dispatch",
     summary:
-      "A freight dispatch app for local trucking owners and their drivers: load lifecycle, document uploads, English and Spanish. In production pilot with a first trucking customer.",
+      "A dispatch app for small trucking companies. Owners assign loads, and drivers see their next step and upload paperwork from their phone, in English or Spanish. Live in a pilot with its first customer.",
     tags: ["Next.js", "Supabase", "Vercel", "Mobile-first", "EN / ES"],
     links: [
       { label: "Demo on request", href: demoRequest },
@@ -307,12 +307,12 @@ export const projects: readonly Project[] = [
       { label: "Private repo" },
     ],
     caseStudy: {
-      headline: "Shipping dispatch software into a real trucking company",
+      headline: "Building dispatch software with a real trucking company",
       intro:
-        "SnapDispatch is a dispatch app for small local trucking companies. The owner assigns loads from the office, drivers work from their phones, and the paperwork for each load ends up in one place. It is in a production pilot with its first customer.",
+        "SnapDispatch is a dispatch app for small local trucking companies. The owner assigns loads from the office, drivers see their next step on their phone, and each load's paperwork ends up in one place. It is live in a pilot with its first customer.",
       facts: [
-        { label: "Status", value: "Production pilot, first customer" },
-        { label: "Role", value: "Founder and engineer: discovery, design, build, deploy, support" },
+        { label: "Status", value: "Live pilot, first customer" },
+        { label: "Role", value: "Everything: talking to the customer, design, build, deploy, support" },
         { label: "Stack", value: "Next.js · TypeScript · Supabase Postgres + private Storage · Vercel" },
         { label: "Environments", value: "Separate staging and production" },
         { label: "Code", value: "Private repo, demo on request" },
