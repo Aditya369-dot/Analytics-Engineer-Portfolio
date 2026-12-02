@@ -1,4 +1,4 @@
-import { useRef, type RefObject } from "react";
+import { useMemo, useRef, type RefObject } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import {
   AdditiveBlending,
@@ -10,6 +10,7 @@ import {
 
 import type { GraphNodeId } from "@/data/graph-data";
 import { graphSceneLinks, type GraphSceneNode } from "./graph-scene-config";
+import type { GraphViewState } from "./graph-depth";
 import type { GraphDragController } from "./graph-drag-state";
 
 type GraphNodes3DProps = {
@@ -19,6 +20,7 @@ type GraphNodes3DProps = {
   reducedMotion: boolean;
   relatedIds: ReadonlySet<GraphNodeId>;
   selectedId: GraphNodeId | null;
+  view: GraphViewState;
   onHover: (id: GraphNodeId | null) => void;
   onSelect: (id: GraphNodeId) => void;
   dragState: RefObject<GraphDragController>;
@@ -30,55 +32,58 @@ type GraphNodeMeshProps = {
   reducedMotion: boolean;
   related: boolean;
   scale: number;
+  view: GraphViewState;
   onHover: (id: GraphNodeId | null) => void;
   onSelect: (id: GraphNodeId) => void;
   dragState: RefObject<GraphDragController>;
 };
 
+/** Nodes at the back of the sphere fade to this fraction of their opacity, and shrink to this fraction of their size. */
+const backOpacity = 0.28;
+const backScale = 0.72;
+
 function GraphNodeMesh({
-  node: { data, position, radius, color },
+  node: { data, index, position, radius, color },
   opacity,
   reducedMotion,
   related,
   scale,
+  view,
   onHover,
   onSelect,
   dragState,
 }: GraphNodeMeshProps) {
   const groupRef = useRef<Group>(null);
   const coreMaterialRef = useRef<MeshBasicMaterial>(null);
+  const innerMaterialRef = useRef<MeshBasicMaterial>(null);
   const glowMaterialRef = useRef<MeshBasicMaterial>(null);
+  const wireMaterialRef = useRef<MeshBasicMaterial>(null);
   const pulseRef = useRef<Group>(null);
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
+  const smoothScale = useRef(1);
+  const smoothOpacity = useRef(opacity);
   const glowScale = scale > 1.2 ? 2.5 : 1.9;
   const isCore = data.level === "central";
-  const energy = isCore ? 3.1 : scale > 1.1 ? 2.25 : 1.35;
-  const energyColor = new Color(related ? "#738cff" : color).multiplyScalar(energy);
+  const isHub = data.level === "primary";
+  const energy = isCore ? 3.1 : scale > 1.1 ? 2.25 : isHub ? 1.8 : 1.35;
+  const energyColor = useMemo(() => new Color(related ? "#738cff" : color).multiplyScalar(energy), [color, energy, related]);
+  const innerColor = useMemo(() => new Color("#ddfaff").multiplyScalar(2.5), []);
 
   useFrame(({ clock }, delta) => {
     const smoothing = reducedMotion ? 1000 : 8;
-    const group = groupRef.current;
-    if (group) {
-      const interactionScale = dragState.current.active ? scale * 1.035 : scale;
-      const nextScale = MathUtils.damp(group.scale.x, interactionScale, smoothing, delta);
-      group.scale.setScalar(nextScale);
-    }
-    if (coreMaterialRef.current && !isCore) {
-      coreMaterialRef.current.opacity = MathUtils.damp(
-        coreMaterialRef.current.opacity,
-        opacity,
-        smoothing,
-        delta,
-      );
-    }
-    if (glowMaterialRef.current) {
-      glowMaterialRef.current.opacity = MathUtils.damp(
-        glowMaterialRef.current.opacity,
-        opacity * (scale > 1.2 ? 0.17 : 0.08),
-        smoothing,
-        delta,
-      );
-    }
+    const depth = view.depth[index];
+    const depthFade = 1 - (1 - backOpacity) * depth;
+    const depthScale = 1 - (1 - backScale) * depth;
+
+    smoothScale.current = MathUtils.damp(smoothScale.current, dragState.current.active ? scale * 1.035 : scale, smoothing, delta);
+    smoothOpacity.current = MathUtils.damp(smoothOpacity.current, opacity, smoothing, delta);
+    groupRef.current?.scale.setScalar(smoothScale.current * depthScale);
+
+    const alpha = smoothOpacity.current * depthFade;
+    if (coreMaterialRef.current && !isCore) coreMaterialRef.current.opacity = alpha;
+    if (innerMaterialRef.current) innerMaterialRef.current.opacity = alpha;
+    if (glowMaterialRef.current) glowMaterialRef.current.opacity = alpha * (scale > 1.2 ? 0.17 : isHub ? 0.12 : 0.08);
+    if (wireMaterialRef.current) wireMaterialRef.current.opacity = alpha * 0.18;
     if (pulseRef.current) {
       const pulse = reducedMotion ? 1 : 1 + Math.sin(clock.elapsedTime * 1.35 + position[0]) * 0.045;
       pulseRef.current.scale.setScalar(pulse);
@@ -121,12 +126,7 @@ function GraphNodeMesh({
       </mesh>
       {!isCore && <mesh scale={0.48}>
         <sphereGeometry args={[radius, 18, 18]} />
-        <meshBasicMaterial
-          color={new Color(isCore ? "#f4efff" : "#ddfaff").multiplyScalar(isCore ? 3.8 : 2.5)}
-          opacity={opacity}
-          transparent
-          toneMapped={false}
-        />
+        <meshBasicMaterial ref={innerMaterialRef} color={innerColor} opacity={opacity} transparent toneMapped={false} />
       </mesh>}
       {!isCore && <mesh scale={glowScale}>
         <sphereGeometry args={[radius, 18, 18]} />
@@ -144,6 +144,7 @@ function GraphNodeMesh({
         <mesh scale={1.36}>
           <icosahedronGeometry args={[radius, 2]} />
           <meshBasicMaterial
+            ref={wireMaterialRef}
             color={related ? "#738cff" : color}
             opacity={opacity * 0.18}
             transparent
@@ -164,6 +165,7 @@ export function GraphNodes3D({
   reducedMotion,
   relatedIds,
   selectedId,
+  view,
   onHover,
   onSelect,
   dragState,
@@ -195,10 +197,10 @@ export function GraphNodes3D({
                 ? 0.9
                 : 0.2
           : focusedId && !isConnected
-            ? 0.28
+            ? 0.22
             : isFocused || isSelected || isConnected
             ? 1
-            : 0.76;
+            : 0.92;
         const scale = isFocused || isStrong ? 1.32 : isSelected ? 1.2 : isConnected ? 1.08 : 1;
 
         return (
@@ -209,6 +211,7 @@ export function GraphNodes3D({
             reducedMotion={reducedMotion}
             related={isRelated}
             scale={scale}
+            view={view}
             onHover={onHover}
             onSelect={onSelect}
             dragState={dragState}
