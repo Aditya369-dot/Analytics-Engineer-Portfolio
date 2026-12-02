@@ -50,7 +50,6 @@ export function Hero() {
   const speech = useTwinSpeech();
   const activeAiRequest = useRef(0);
   const manualOverride = useRef(false);
-  const titleWords = heroContent.titleLead.split(" ");
 
   const clearFocus = useCallback(() => {
     manualOverride.current = true;
@@ -91,20 +90,32 @@ export function Hero() {
           <div className="pointer-events-none absolute -inset-x-8 -inset-y-10 -z-10 hidden bg-[radial-gradient(ellipse_at_left,rgba(7,8,13,.98)_35%,rgba(7,8,13,.78)_62%,transparent_82%)] xl:block" aria-hidden="true" />
           <SectionLabel className="text-[0.625rem]">{heroContent.eyebrow}</SectionLabel>
           <h1 className="mt-4 max-w-xl font-display text-[clamp(2.55rem,10vw,4.25rem)] font-semibold uppercase leading-[0.88] tracking-[-0.055em] text-foreground xl:text-[clamp(3.5rem,4vw,4.25rem)]">
-            <span className="block">{titleWords.slice(0, 2).join(" ")}</span>
-            <span className="block">{titleWords[2]}</span>
-            <span className="block">{titleWords[3]}</span>
-            <span className="block text-accent-violet">{heroContent.titleAccent.split(" ")[0]}</span>
-            <span className="block text-accent-violet">{heroContent.titleAccent.split(" ").slice(1).join(" ")}</span>
+            {heroContent.titleLines.map((line) => (
+              <span key={line} className="block">{line}</span>
+            ))}
+            {heroContent.titleAccentLines.map((line) => (
+              <span key={line} className="block text-accent-violet">{line}</span>
+            ))}
           </h1>
           <p className="mt-5 max-w-[29rem] text-sm leading-6 text-muted-foreground sm:text-base">
             {heroContent.description}
           </p>
 
-          <div className="mt-6 flex">
-            <ButtonLink className="min-h-10 px-4 py-2 text-xs" href={heroContent.actions.primary.href}>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ButtonLink className="min-h-11 px-4 py-2 text-xs" href={heroContent.actions.primary.href}>
               {heroContent.actions.primary.label}
+              <span className="ml-2" aria-hidden="true">→</span>
+            </ButtonLink>
+            <ButtonLink
+              variant="secondary"
+              className="min-h-11 px-4 py-2 text-xs"
+              href={heroContent.actions.secondary.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {heroContent.actions.secondary.label}
               <span className="ml-2" aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </ButtonLink>
           </div>
 
@@ -121,7 +132,8 @@ export function Hero() {
                 <a
                   key={social.label}
                   href={social.href}
-                  className="grid size-8 place-items-center rounded-lg border border-panel-border bg-panel-muted text-muted-foreground transition-colors hover:border-accent-cyan hover:text-accent-cyan"
+                  {...(social.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="grid size-11 place-items-center rounded-lg border border-panel-border bg-panel-muted text-muted-foreground transition-colors hover:border-accent-cyan hover:text-accent-cyan"
                   aria-label={social.label}
                 >
                   <SocialIcon icon={social.icon} />
@@ -132,7 +144,7 @@ export function Hero() {
         </div>
 
         <DigitalTwin
-          className="relative z-30 order-3 min-h-60 bg-background-elevated/82 shadow-[0_0_42px_rgba(7,8,13,.7),0_0_22px_rgba(139,92,246,.08)] backdrop-blur-md sm:min-h-72 md:min-h-[23rem] xl:col-start-3 xl:min-h-[27rem] xl:w-[18rem] xl:justify-self-end"
+          className="relative z-30 order-3 h-[28rem] bg-background-elevated/82 shadow-[0_0_42px_rgba(7,8,13,.7),0_0_22px_rgba(139,92,246,.08)] backdrop-blur-md md:col-span-2 md:h-[26rem] xl:col-span-1 xl:col-start-3 xl:h-[32rem] xl:w-[19rem] xl:justify-self-end"
           onQuestionStart={startAiQuestion}
           onGraphResponse={applyAiFocus}
           speech={speech}

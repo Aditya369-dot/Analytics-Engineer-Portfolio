@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { portfolioLinks, portfolioNavigation } from "@/data/portfolio";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -28,24 +29,24 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-panel-border/80 bg-background/90 backdrop-blur-md">
       <Container className="relative flex min-h-16 items-center justify-between gap-5">
-        <a
-          href="#home"
+        <Link
+          href="/#home"
           className="group inline-flex items-baseline font-display text-xl font-bold tracking-[-0.05em] text-foreground"
           aria-label="Aditya Bholla, home"
           onClick={closeMenu}
         >
           AB<span className="text-accent-violet transition-colors group-hover:text-accent-cyan">.</span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary navigation">
           {portfolioNavigation.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="font-display text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-accent-cyan"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -88,14 +89,14 @@ export function Header() {
         >
           <nav className="grid" aria-label="Mobile navigation">
             {portfolioNavigation.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="rounded-lg px-4 py-3 font-display text-sm font-medium uppercase tracking-[0.1em] text-muted-foreground transition-colors hover:bg-panel hover:text-accent-cyan"
                 onClick={closeMenu}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <ButtonLink
               href={portfolioLinks.cv}

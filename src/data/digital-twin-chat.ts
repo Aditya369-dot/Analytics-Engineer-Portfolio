@@ -1,5 +1,5 @@
 export const suggestedTwinQuestions = [
-  "What kind of analytics engineering work have you done?",
-  "Tell me about your AI experience.",
-  "What technologies do you work with?",
+  "What does a forward deployed engineer do?",
+  "Tell me about SnapDispatch.",
+  "What is AtlasOps?",
 ] as const;

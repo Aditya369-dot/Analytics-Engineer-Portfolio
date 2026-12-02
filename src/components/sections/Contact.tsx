@@ -26,7 +26,11 @@ export function Contact() {
 
           <nav className="relative z-10 mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-panel-border pt-6" aria-label="Contact channels">
             {socialLinks.map((link) => (
-              <a key={link.label} href={link.href} className="font-display text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground">
+              <a
+                key={link.label}
+                href={link.href}
+                {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="inline-flex min-h-11 items-center font-display text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground">
                 {link.label} <span aria-hidden="true">↗</span>
               </a>
             ))}

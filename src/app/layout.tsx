@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const siteUrl = new URL("https://snapbiz.ai");
+const siteUrl = new URL("https://www.snapbiz.ai");
 
-const siteTitle = "Aditya Bholla | Data + AI Engineer";
+const siteTitle = "Aditya Bholla | Forward Deployed Engineer";
 const siteDescription =
-  "Portfolio of Aditya Bholla, a Data + AI engineer building analytics platforms, data systems, and grounded AI solutions.";
+  "Forward deployed engineer. I ship end-to-end solutions, from messy data to production. Case studies: SnapDispatch, a dispatch app in a pilot with a trucking company, and AtlasOps, a synthetic-data operations demo.";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,8 +20,10 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
-  title: siteTitle,
+  title: { default: siteTitle, template: "%s" },
   description: siteDescription,
+  authors: [{ name: "Aditya Bholla", url: "https://www.snapbiz.ai" }],
+  keywords: ["forward deployed engineer", "analytics engineer", "data engineering", "applied AI", "AtlasOps", "SnapDispatch"],
   applicationName: "Aditya Bholla Portfolio",
   alternates: { canonical: "/" },
   openGraph: {
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
     url: "/",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
   },
@@ -57,3 +59,8 @@ export default function RootLayout({
     </html>
   );
 }
+
+export const viewport = {
+  themeColor: "#07080d",
+  colorScheme: "dark",
+};

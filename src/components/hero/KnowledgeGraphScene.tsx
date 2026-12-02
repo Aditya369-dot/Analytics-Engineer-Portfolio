@@ -10,7 +10,6 @@ import { GraphViewState, updateGraphView } from "./graph-depth";
 import { GraphLinks3D } from "./GraphLinks3D";
 import { GraphLabels3D } from "./GraphLabels3D";
 import { GraphNodes3D } from "./GraphNodes3D";
-import { DigitalTwinEntity } from "./DigitalTwinEntity";
 import { NeuralField3D } from "./NeuralField3D";
 import {
   graphSceneConfig,
@@ -132,7 +131,6 @@ export function KnowledgeGraphScene({
         onHover={onHover}
         onSelect={onSelect}
       />
-      <DigitalTwinEntity mode="portrait" scale={1.38} radius={0.2} reducedMotion={reducedMotion} />
       </group>
       <GraphLabels3D
         focusedId={focusedId}

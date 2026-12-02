@@ -1,105 +1,44 @@
+import { contactEmail, githubProfile } from "@/data/projects";
+
 export const portfolioNavigation = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Career", href: "#career" },
-  { label: "Tech Stack", href: "#tech-stack" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "Projects", href: "/#projects" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const portfolioLinks = {
   cv: "/assets/cv/aditya-bholla-resume.pdf",
-  linkedin: "#contact",
-  github: "#contact",
-  email: "#contact",
+  // Source: links embedded in public/assets/cv/aditya-bholla-resume.pdf.
+  linkedin: "https://www.linkedin.com/in/aditya-b-231a0a194/",
+  github: githubProfile,
+  email: `mailto:${contactEmail}`,
 } as const;
 
 export const heroContent = {
-  eyebrow: "Data × AI × Engineering",
-  titleLead: "I build intelligence from",
-  titleAccent: "complex data.",
+  eyebrow: "Forward deployed engineer",
+  titleLines: ["I ship", "end-to-end", "solutions,"],
+  titleAccentLines: ["from messy data", "to production."],
   description:
-    "I design and build data systems, analytics platforms and AI solutions that turn data into decisions and decisions into impact.",
-  status: "Available for Data + AI opportunities",
+    "I sit with the people doing the work, find where data and processes break, and build the data, AI and automation tools they actually use. I own it from the first conversation to production.",
+  status: "Open to forward deployed roles and pilot projects",
   actions: {
-    primary: { label: "Explore my work", href: "#projects" },
+    primary: { label: "See my work", href: "/#projects" },
+    secondary: { label: "AtlasOps live demo", href: "https://atlasops-utility-operational-intell.vercel.app" },
   },
 } as const;
 
 export const digitalTwinContent = {
   title: "Digital Twin",
-  status: "Placeholder mode",
-  description: "Abstract render · Replaceable asset",
-  traits: ["Data Thinker", "System Builder", "Problem Solver"],
+  status: "Grounded mode",
+  description: "Answers only from curated portfolio sources",
+  traits: ["Learns the work", "Ships end to end", "Honest numbers"],
 } as const;
 
 export const socialLinks = [
-  { label: "LinkedIn", href: portfolioLinks.linkedin, icon: "linkedin" },
-  { label: "GitHub", href: portfolioLinks.github, icon: "github" },
-  { label: "Email", href: portfolioLinks.email, icon: "email" },
-] as const;
-
-export const projects = [
-  {
-    number: "01",
-    title: "Utility Operations Intelligence",
-    description:
-      "A concept interface for monitoring utility operations, reliability signals and field decision workflows.",
-    tags: ["Operations", "Data Systems", "Analytics"],
-    accent: "violet",
-    visual: "utility",
-    links: {
-      demo: "#contact",
-      architecture: "#architecture",
-      github: "#contact",
-      details: "#contact",
-    },
-  },
-  {
-    number: "02",
-    title: "Financial Risk Intelligence",
-    description:
-      "A concept decision layer for exploring risk exposure, emerging patterns and portfolio signals.",
-    tags: ["Risk", "Decision Intelligence", "Analytics"],
-    accent: "blue",
-    visual: "finance",
-    links: {
-      demo: "#contact",
-      architecture: "#architecture",
-      github: "#contact",
-      details: "#contact",
-    },
-  },
-  {
-    number: "03",
-    title: "Healthcare Operations Intelligence",
-    description:
-      "A concept operations view for connecting capacity, service flow and actionable care-delivery signals.",
-    tags: ["Healthcare", "Operations", "Analytics"],
-    accent: "cyan",
-    visual: "healthcare",
-    links: {
-      demo: "#contact",
-      architecture: "#architecture",
-      github: "#contact",
-      details: "#contact",
-    },
-  },
-  {
-    number: "04",
-    title: "Multi-Agent Research System",
-    description:
-      "A concept AI workflow for coordinating research, synthesis and evidence-backed outputs.",
-    tags: ["Applied AI", "Research", "Orchestration"],
-    accent: "magenta",
-    visual: "agents",
-    links: {
-      demo: "#contact",
-      architecture: "#architecture",
-      github: "#contact",
-      details: "#contact",
-    },
-  },
+  { label: "LinkedIn", href: portfolioLinks.linkedin, icon: "linkedin", external: true },
+  { label: "GitHub", href: portfolioLinks.github, icon: "github", external: true },
+  { label: "Email", href: portfolioLinks.email, icon: "email", external: false },
 ] as const;
 
 export const careerMilestones = [
@@ -137,32 +76,19 @@ export const careerMilestones = [
   },
   {
     year: "2026+",
-    role: "Building the Future",
-    employer: null,
-    stage: "AI & Platform Engineering",
+    role: "Forward Deployed Engineering",
+    employer: "SnapBiz · SnapDispatch pilot",
+    stage: "Shipping with real customers",
     accent: "future",
     level: 240,
   },
 ] as const;
 
 export const aboutContent = {
-  label: "About / Operating principles",
-  titleLead: "Engineer. Problem Solver.",
-  titleAccent: "Data Alchemist.",
-  bio: [
-    "I’m Aditya Bholla, a Data + AI engineer focused on analytics engineering, data systems and applied AI.",
-    "My career has evolved from business intelligence across sports, transit and utility operations toward building decision systems and intelligent platforms.",
-  ],
-  principles: ["Data Thinker", "System Builder", "Problem Solver"],
+  label: "About",
+  title: "Data and analytics background. Now shipping full solutions.",
+  bio: "Since 2020 I’ve worked in data roles at Pro Football Focus, CapMetro and PG&E. Now I work as a forward deployed engineer: I learn the work, build the fix and keep it running.",
 } as const;
-
-// Repository-grounded career facts only. Replace with verified impact metrics in task 4.1.
-export const impactMetrics = [
-  { value: "2020", label: "Career foundation", detail: "First documented BI role" },
-  { value: "05", label: "Career milestones", detail: "From BI to future platforms" },
-  { value: "04", label: "Discipline stages", detail: "Analysis through applied AI" },
-  { value: "03", label: "Career sectors", detail: "Sports · transit · utilities" },
-] as const;
 
 export const techStack = [
   { category: "Languages", items: ["Python", "TypeScript", "SQL"] },
@@ -173,8 +99,16 @@ export const techStack = [
 
 export const contactContent = {
   label: "Start a conversation",
-  title: "Interested in working together? Let’s talk.",
-  description:
-    "Whether you’re discussing a role, a consulting engagement, or a Data + AI system, I’d be glad to connect.",
-  cta: { label: "Get in touch", href: portfolioLinks.email },
+  title: "Got a messy process worth fixing? Let’s talk.",
+  description: "Open to forward deployed roles and small pilot projects. Email is fastest.",
+  cta: { label: "Email me", href: portfolioLinks.email },
+} as const;
+
+export const fdeSteps = {
+  label: "What a forward deployed engineer does",
+  steps: [
+    { title: "Embed and learn the work", text: "Sit with the team, see how the work really gets done, and find what costs them the most time or money." },
+    { title: "Build the smallest useful fix", text: "Pick the one problem worth solving first and build a simple tool people can use right away." },
+    { title: "Ship it and keep it running", text: "Put it into daily use, check that it actually helped, and keep it working after launch." },
+  ],
 } as const;

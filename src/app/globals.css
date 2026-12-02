@@ -157,21 +157,6 @@ body {
   background-size: 2rem 2rem;
 }
 
-.career-grid {
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--color-panel-border) 22%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-panel-border) 22%, transparent) 1px, transparent 1px);
-  background-size: 3rem 3rem;
-}
-
-.career-card {
-  bottom: calc(var(--career-level) + 1.5rem);
-}
-
-.career-node {
-  bottom: calc(var(--career-level) - 0.375rem);
-}
-
 .contact-panel::before {
   position: absolute;
   inset: 0;
@@ -201,4 +186,9 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+.twin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-violet) 45%, transparent) transparent;
 }
