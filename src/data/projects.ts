@@ -343,7 +343,7 @@ export const projects: readonly Project[] = [
       ],
       video: {
         name: "snapdispatch-loop",
-        alt: "AI concept demo on the SnapDispatch command center, with synthetic data: an assistant ranks the best loads for a truck, the owner assigns one, the driver accepts on the phone, and the assistant closes the delivered load by drafting the invoice, filing a fuel receipt and updating weekly profit.",
+        alt: "AI concept demo on the dark SnapDispatch phone app, with synthetic data: on the owner phone an AI assistant ranks the best loads for Truck 104 and assigns one to Luis Ramirez, who accepts on the driver phone. The step bar runs from red to amber to green, then the AI reads the fuel receipt and delivery paperwork, drafts the invoice and updates weekly profit.",
         frameLabel: "snapdispatch · AI concept demo",
       },
       primary: { label: "Demo on request", href: demoRequest },

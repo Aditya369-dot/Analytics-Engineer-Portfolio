@@ -12,7 +12,7 @@ and shows only the poster on phones, with Data Saver, or with prefers-reduced-mo
 
 AtlasOps has no loop yet: its UI is being redesigned first.
 
-The SnapDispatch loop is an AI concept demo on the real command-center and driver-phone design, with synthetic data. Its source scene lives outside this repo (snapbiz-video-src/ai-loop on the build box).
+The SnapDispatch loop is an AI concept demo on the dark owner and driver phone screens, with synthetic data (made-up names, loads and amounts). Its source scene lives outside this repo (snapbiz-video-src/phone-loop on the build box).
 
 Encode example:
   ffmpeg -framerate 24 -i frames/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 26 -movflags +faststart -an name.mp4
