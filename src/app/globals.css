@@ -192,3 +192,18 @@ body {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--color-violet) 45%, transparent) transparent;
 }
+
+/* Subtle motion for the "in build" placeholders. Off for reduced motion. */
+.shimmer {
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--color-violet) 10%, transparent) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: shimmer-sweep 5s ease-in-out infinite;
+}
+.gtm-bar { animation: gtm-grow 3.2s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: left center; }
+.slot-pulse { animation: slot-pulse 3s ease-in-out infinite; }
+@keyframes shimmer-sweep { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@keyframes gtm-grow { from { transform: scaleX(0.82); } to { transform: scaleX(1); } }
+@keyframes slot-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .shimmer, .gtm-bar, .slot-pulse { animation: none; }
+}
