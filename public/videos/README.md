@@ -12,7 +12,7 @@ and shows only the poster on phones, with Data Saver, or with prefers-reduced-mo
 
 The SnapDispatch loop is an AI concept demo on the dark owner and driver phone screens, with synthetic data (made-up names, loads and amounts). Its source scene lives outside this repo (snapbiz-video-src/phone-loop on the build box).
 
-The AtlasOps loop is a 12 s walkthrough of the live demo UI (synthetic utility work-order data): Overview, WO-000727, the cost chart that flagged the job 5 weeks early, why it's flagged, the existing propose/approve trail, and Approvals (pending WO-003904). It was recorded from the AtlasOps Business Brain / color-pass branch against the live API; no new approval records were written. The on-screen “Synthetic data” label is the same one the app already shows.
+The AtlasOps loop is a 15.5 s walkthrough of the live demo UI (synthetic utility work-order data): Overview, WO-000727, the cost chart that flagged the job 5 weeks early, why it's flagged, the existing propose/approve trail, Approvals (pending WO-003904), then the Business Brain (rotating 3D graph, the overrun rule highlighted) and the Ontology view (the Work Order object, its links, and WO-000727 read live from the API). It was recorded from the AtlasOps Business Brain / color-pass branch (AtlasOps PR #3) against the live API; no new approval records were written. The on-screen “Synthetic data” label is the same one the app already shows.
 
 Encode example:
   ffmpeg -framerate 24 -i frames/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 26 -movflags +faststart -an name.mp4

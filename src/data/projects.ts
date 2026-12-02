@@ -158,12 +158,12 @@ export const projects: readonly Project[] = [
       outcome: "Flags work orders likely to go over budget, shows why, and lets a person approve the fix.",
       points: [
         "Live on 5,000 synthetic work orders.",
-        "Risk model, cited AI investigations and an audited approval step.",
+        "Risk model, cited AI investigations, an audited approval step and a Business Brain map with an ontology.",
         "Synthetic data only. No real utility uses it.",
       ],
       video: {
         name: "atlasops-loop",
-        alt: "AtlasOps walkthrough on synthetic data: the overview flags five over-budget jobs, WO-000727 opens with a 79% overrun risk, the cost chart shows the model flagged the job five weeks before spend passed the estimate, the record explains why, the existing escalate-to-supervisor action is already approved and simulated, and Approvals still has a pending review on WO-003904.",
+        alt: "AtlasOps walkthrough on synthetic data: the overview flags five over-budget jobs, WO-000727 opens with a 79% overrun risk, the cost chart shows the model flagged the job five weeks before spend passed the estimate, the record explains why, the existing escalate-to-supervisor action is already approved and simulated, and Approvals still has a pending review on WO-003904. It then opens the Business Brain, a rotating 3D map of the tables, rules, model and documents behind the app, highlights the overrun rule, and shows the ontology: the Work Order object, its links, and WO-000727 read live from the API.",
         frameLabel: "atlasops · live demo",
       },
       primary: { label: "Live demo", href: atlasOpsApp, external: true },
