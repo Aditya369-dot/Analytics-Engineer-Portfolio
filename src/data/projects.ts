@@ -161,11 +161,9 @@ export const projects: readonly Project[] = [
         "Risk model, cited AI investigations and an audited approval step.",
         "Synthetic data only. No real utility uses it.",
       ],
-      // To add a video later, drop atlasops-loop.mp4/.webm/-poster.jpg into public/videos
-      // and replace `image` with video: { name: "atlasops-loop", alt, frameLabel }.
-      image: {
-        src: "/projects/atlasops/overview.png",
-        alt: "AtlasOps overview screen: high-risk work orders, cost variance and the work-order queue, on synthetic data",
+      video: {
+        name: "atlasops-loop",
+        alt: "AtlasOps walkthrough on synthetic data: the overview flags five over-budget jobs, WO-000727 opens with a 79% overrun risk, the cost chart shows the model flagged the job five weeks before spend passed the estimate, the record explains why, the existing escalate-to-supervisor action is already approved and simulated, and Approvals still has a pending review on WO-003904.",
         frameLabel: "atlasops · live demo",
       },
       primary: { label: "Live demo", href: atlasOpsApp, external: true },

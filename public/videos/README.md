@@ -10,10 +10,10 @@ To use one, set `showcase.video = { name, alt, frameLabel }` for that project in
 The `ProjectVideo` component loads nothing until the card is near the screen, pauses when off screen,
 and shows only the poster on phones, with Data Saver, or with prefers-reduced-motion.
 
-AtlasOps has no loop yet: its UI is being redesigned first.
-
 The SnapDispatch loop is an AI concept demo on the dark owner and driver phone screens, with synthetic data (made-up names, loads and amounts). Its source scene lives outside this repo (snapbiz-video-src/phone-loop on the build box).
+
+The AtlasOps loop is a 12 s walkthrough of the live demo UI (synthetic utility work-order data): Overview, WO-000727, the cost chart that flagged the job 5 weeks early, why it's flagged, the existing propose/approve trail, and Approvals (pending WO-003904). It was recorded from the AtlasOps Business Brain / color-pass branch against the live API; no new approval records were written. The on-screen “Synthetic data” label is the same one the app already shows.
 
 Encode example:
   ffmpeg -framerate 24 -i frames/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 26 -movflags +faststart -an name.mp4
-  ffmpeg -framerate 24 -i frames/f%04d.png -c:v libvpx-vp9 -b:v 0 -crf 42 -an name.webm
+  ffmpeg -framerate 24 -i frames/f%04d.png -c:v libvpx-vp9 -pix_fmt yuv420p -b:v 0 -crf 42 -an name.webm
