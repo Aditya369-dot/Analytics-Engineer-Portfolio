@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects, statusLabels, type Project, type ProjectAccent, type ProjectLink, type ProjectStatus } from "@/data/projects";
 import { fdeSteps } from "@/data/portfolio";
+import { ProjectVideo } from "@/components/ui/ProjectVideo";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
@@ -74,15 +75,16 @@ function PlaceholderArt({ project }: { project: Project }) {
   const accent = accentStyles[project.accent];
   return (
     <div className="project-visual relative grid aspect-[16/10] place-items-center overflow-hidden" aria-hidden="true">
+      <div className="shimmer absolute inset-0" />
       <div className={`absolute left-1/2 top-1/2 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl ${accent.glow}`} />
       {project.visual === "gtm" ? (
         <svg className="relative h-1/2 w-2/3" viewBox="0 0 200 96" preserveAspectRatio="none">
           {[0, 1, 2, 3].map((row) => (
-            <rect key={row} x={row * 16} y={row * 22 + 4} width={200 - row * 32} height="16" rx="3" fill={accent.stroke} opacity={0.18 + row * 0.14} />
+            <rect key={row} className="gtm-bar" style={{ animationDelay: `${row * 0.35}s` }} x={row * 16} y={row * 22 + 4} width={200 - row * 32} height="16" rx="3" fill={accent.stroke} opacity={0.18 + row * 0.14} />
           ))}
         </svg>
       ) : (
-        <div className="relative grid size-28 place-items-center rounded-2xl border-2 border-dashed border-panel-border font-display text-5xl font-semibold text-muted-foreground/60">
+        <div className="slot-pulse relative grid size-28 place-items-center rounded-2xl border-2 border-dashed border-panel-border font-display text-5xl font-semibold text-muted-foreground/60">
           ?
         </div>
       )}
@@ -94,7 +96,7 @@ function PlaceholderArt({ project }: { project: Project }) {
 }
 
 function ShowcaseVisual({ project }: { project: Project }) {
-  const { image, phones } = project.showcase;
+  const { image, video } = project.showcase;
   if (image) {
     return (
       <BrowserFrame label={image.frameLabel}>
@@ -102,23 +104,10 @@ function ShowcaseVisual({ project }: { project: Project }) {
       </BrowserFrame>
     );
   }
-  if (phones) {
+  if (video) {
     return (
-      <BrowserFrame label="snapdispatch · owner + driver">
-        <div className="project-visual relative flex aspect-[16/10] items-center justify-center gap-[3%] overflow-hidden px-[5%]">
-          <div className="absolute left-1/2 top-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-cyan/15 blur-3xl" aria-hidden="true" />
-          {phones.map((phone, index) => (
-            <Image
-              key={phone.src}
-              src={phone.src}
-              alt={phone.alt}
-              width={780}
-              height={1688}
-              sizes="(min-width: 1024px) 16vw, 28vw"
-              className={`relative h-[88%] w-auto rounded-[1.1rem] border border-panel-border shadow-[0_20px_40px_-20px_rgba(0,0,0,0.9)] ${index === 1 ? "" : "translate-y-[4%] opacity-90"}`}
-            />
-          ))}
-        </div>
+      <BrowserFrame label={video.frameLabel}>
+        <ProjectVideo name={video.name} alt={video.alt} width={1200} height={750} />
       </BrowserFrame>
     );
   }

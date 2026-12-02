@@ -102,7 +102,11 @@ export type Project = {
     outcome: string;
     points: readonly string[];
     image?: { src: string; alt: string; frameLabel: string };
-    phones?: readonly { src: string; alt: string }[];
+    /**
+     * Optional looping clip. Files live in public/videos as <name>.mp4, <name>.webm
+     * and <name>-poster.jpg (see public/videos/README.md). Without it, `image` is used.
+     */
+    video?: { name: string; alt: string; frameLabel: string };
     primary?: ProjectLink;
   };
   tags: readonly string[];
@@ -157,6 +161,8 @@ export const projects: readonly Project[] = [
         "Risk model, cited AI investigations and an audited approval step.",
         "Synthetic data only. No real utility uses it.",
       ],
+      // To add a video later, drop atlasops-loop.mp4/.webm/-poster.jpg into public/videos
+      // and replace `image` with video: { name: "atlasops-loop", alt, frameLabel }.
       image: {
         src: "/projects/atlasops/overview.png",
         alt: "AtlasOps overview screen: high-risk work orders, cost variance and the work-order queue, on synthetic data",
@@ -335,11 +341,11 @@ export const projects: readonly Project[] = [
         "Owner and driver apps, in English and Spanish.",
         "Results not measured yet. Tracking starts in the pilot.",
       ],
-      phones: [
-        { src: "/projects/snapdispatch/driver-01-today.png", alt: "Driver screen: today's load with an Accept button" },
-        { src: "/projects/snapdispatch/owner-02-trucks.png", alt: "Owner screen: trucks on the road with route progress" },
-        { src: "/projects/snapdispatch/driver-03-upload-papers.png", alt: "Driver screen: upload bill of lading and proof of delivery" },
-      ],
+      video: {
+        name: "snapdispatch-loop",
+        alt: "Looping demo of SnapDispatch sample screens: a driver accepts a load, then the owner views the week and the trucks. Synthetic data.",
+        frameLabel: "snapdispatch · sample screens",
+      },
       primary: { label: "Demo on request", href: demoRequest },
     },
     tags: ["Next.js", "Supabase", "Vercel", "Mobile-first", "EN / ES"],
