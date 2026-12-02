@@ -25,7 +25,7 @@ export function ArchitectureDiagram({ stages, note }: { stages: readonly Archite
         {stages.map((stage, index) => (
           <Fragment key={stage.label}>
             {index > 0 && <Arrow />}
-            <div role="listitem" className="flex flex-1 flex-col gap-2 rounded-xl border border-panel-border/70 bg-panel-muted p-3">
+            <div role="listitem" className="flex min-w-0 flex-1 flex-col gap-2 rounded-xl border border-panel-border/70 bg-panel-muted p-3">
               <p className="font-display text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-accent-cyan">
                 {index + 1}. {stage.label}
               </p>

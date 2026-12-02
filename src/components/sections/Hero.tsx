@@ -144,7 +144,7 @@ export function Hero() {
         </div>
 
         <DigitalTwin
-          className="relative z-30 order-3 min-h-60 bg-background-elevated/82 shadow-[0_0_42px_rgba(7,8,13,.7),0_0_22px_rgba(139,92,246,.08)] backdrop-blur-md sm:min-h-72 md:min-h-[23rem] xl:col-start-3 xl:min-h-[27rem] xl:w-[18rem] xl:justify-self-end"
+          className="relative z-30 order-3 h-[28rem] bg-background-elevated/82 shadow-[0_0_42px_rgba(7,8,13,.7),0_0_22px_rgba(139,92,246,.08)] backdrop-blur-md md:col-span-2 md:h-[26rem] xl:col-span-1 xl:col-start-3 xl:h-[32rem] xl:w-[19rem] xl:justify-self-end"
           onQuestionStart={startAiQuestion}
           onGraphResponse={applyAiFocus}
           speech={speech}

@@ -80,7 +80,7 @@ function GraphNodeMesh({
     groupRef.current?.scale.setScalar(smoothScale.current * depthScale);
 
     const alpha = smoothOpacity.current * depthFade;
-    if (coreMaterialRef.current && !isCore) coreMaterialRef.current.opacity = alpha;
+    if (coreMaterialRef.current) coreMaterialRef.current.opacity = alpha;
     if (innerMaterialRef.current) innerMaterialRef.current.opacity = alpha;
     if (glowMaterialRef.current) glowMaterialRef.current.opacity = alpha * (scale > 1.2 ? 0.17 : isHub ? 0.12 : 0.08);
     if (wireMaterialRef.current) wireMaterialRef.current.opacity = alpha * 0.18;
@@ -117,18 +117,16 @@ function GraphNodeMesh({
         <meshBasicMaterial
           ref={coreMaterialRef}
           color={energyColor}
-          opacity={isCore ? 0 : opacity}
+          opacity={opacity}
           transparent
-          colorWrite={!isCore}
-          depthWrite={!isCore}
           toneMapped={false}
         />
       </mesh>
-      {!isCore && <mesh scale={0.48}>
+      <mesh scale={0.48}>
         <sphereGeometry args={[radius, 18, 18]} />
         <meshBasicMaterial ref={innerMaterialRef} color={innerColor} opacity={opacity} transparent toneMapped={false} />
-      </mesh>}
-      {!isCore && <mesh scale={glowScale}>
+      </mesh>
+      <mesh scale={glowScale}>
         <sphereGeometry args={[radius, 18, 18]} />
         <meshBasicMaterial
           ref={glowMaterialRef}
@@ -139,8 +137,8 @@ function GraphNodeMesh({
           blending={AdditiveBlending}
           toneMapped={false}
         />
-      </mesh>}
-      {!isCore && <group ref={pulseRef}>
+      </mesh>
+      <group ref={pulseRef}>
         <mesh scale={1.36}>
           <icosahedronGeometry args={[radius, 2]} />
           <meshBasicMaterial
@@ -153,7 +151,7 @@ function GraphNodeMesh({
             toneMapped={false}
           />
         </mesh>
-      </group>}
+      </group>
     </group>
   );
 }

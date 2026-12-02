@@ -196,9 +196,9 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
               {study.gallery.length > 0 && (
                 <section aria-label="Screenshots" className="border-t border-panel-border/70 py-10">
-                  <div className={`grid gap-4 ${isPhoneGallery ? "grid-cols-2 lg:grid-cols-4" : "md:grid-cols-2"}`}>
+                  <div className={`grid min-w-0 gap-4 ${isPhoneGallery ? "grid-cols-2 lg:grid-cols-4" : "md:grid-cols-2"}`}>
                     {study.gallery.map((image) => (
-                      <figure key={image.src} className="overflow-hidden rounded-xl border border-panel-border bg-panel">
+                      <figure key={image.src} className="min-w-0 overflow-hidden rounded-xl border border-panel-border bg-panel">
                         <Image
                           src={image.src}
                           alt={image.alt}

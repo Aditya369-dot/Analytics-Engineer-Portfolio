@@ -92,12 +92,6 @@ export function KnowledgeGraphProjected({
     };
   }, []);
 
-  const portrait = useRef<HTMLImageElement | null>(null);
-  useEffect(() => {
-    const image = new Image();
-    image.src = "/assets/digital-twin/aditya-avatar.png";
-    portrait.current = image;
-  }, []);
 
   const pointer = useRef<{ x: number; y: number; inside: boolean }>({ x: 0, y: 0, inside: false });
   const projected = useRef<Projected[]>(Array.from({ length: nodeCount }, () => ({ x: 0, y: 0, z: 0, depth: 0, scale: 1 })));
@@ -240,20 +234,21 @@ export function KnowledgeGraphProjected({
         ctx.fill();
         ctx.globalCompositeOperation = "source-over";
         if (node.data.level === "central") {
-          const image = portrait.current;
-          const size = radius * 3.2;
+          // Core node: a bright violet orb with a thin cyan ring. No portrait.
           ctx.globalAlpha = 1;
-          ctx.save();
+          ctx.fillStyle = node.color;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, size / 2, 0, Math.PI * 2);
-          ctx.clip();
-          if (image && image.complete && image.naturalWidth > 0) ctx.drawImage(image, p.x - size / 2, p.y - size / 2, size, size);
-          else { ctx.fillStyle = node.color; ctx.fill(); }
-          ctx.restore();
+          ctx.arc(p.x, p.y, radius * 1.1, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#f5f3ff";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, radius * 0.45, 0, Math.PI * 2);
+          ctx.fill();
           ctx.strokeStyle = "#67e8f9";
-          ctx.lineWidth = 1.6;
+          ctx.globalAlpha = 0.7;
+          ctx.lineWidth = 1.4;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, size / 2 + 2, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, radius * 1.55, 0, Math.PI * 2);
           ctx.stroke();
           continue;
         }
