@@ -19,7 +19,7 @@ export const githubProfile = "https://github.com/Aditya369-dot";
 
 export type ProjectStatus = "live" | "pilot" | "in-build";
 export type ProjectAccent = "violet" | "blue" | "cyan" | "magenta";
-export type ProjectVisual = "utility" | "dispatch" | "gtm" | "tbd";
+export type ProjectVisual = "construction" | "dispatch" | "gtm" | "tbd";
 
 export type ProjectLink = {
   label: string;
@@ -146,24 +146,24 @@ export const projects: readonly Project[] = [
   {
     slug: "atlasops",
     number: "01",
-    title: "Utility Operations Intelligence (AtlasOps)",
+    title: "Construction Job Cost Intelligence (AtlasOps)",
     status: "live",
     accent: "violet",
-    visual: "utility",
+    visual: "construction",
     summary:
-      "A live demo that spots work orders likely to go over budget, explains why with sources, and lets a person approve the next step. Built end to end on synthetic (made-up) data; no real utility uses it.",
+      "AtlasOps: a construction operations analytics platform (demo on synthetic data) tracking job costs, change-order work, crew labor, materials and equipment, with estimate-vs-actual reporting on every work order across job sites. It flags jobs likely to go over budget, shows why, and lets a person approve the next step. No real contractor uses it.",
     showcase: {
       name: "AtlasOps",
-      kind: "Utility operations demo",
-      outcome: "Flags work orders likely to go over budget, shows why, and lets a person approve the fix.",
+      kind: "Construction job-cost demo",
+      outcome: "Flags construction jobs likely to go over budget, shows why, and lets a person approve the fix.",
       points: [
-        "Live on 5,000 synthetic work orders.",
+        "Live on 5,000 synthetic work orders across 12 fictional job sites: job costs, crew labor, materials and equipment, estimate vs actual.",
         "Risk model, cited AI investigations, an audited approval step and a Business Brain map with an ontology.",
-        "Synthetic data only. No real utility uses it.",
+        "Synthetic data only. No real contractor uses it.",
       ],
       video: {
         name: "atlasops-loop",
-        alt: "AtlasOps walkthrough on synthetic data: the overview flags five over-budget jobs, WO-000727 opens with a 79% overrun risk, the cost chart shows the model flagged the job five weeks before spend passed the estimate, the record explains why, the existing escalate-to-supervisor action is already approved and simulated, and Approvals still has a pending review on WO-003904. It then opens the Business Brain, a rotating 3D map of the tables, rules, model and documents behind the app, highlights the overrun rule, and shows the ontology: the Work Order object, its links, and WO-000727 read live from the API.",
+        alt: "AtlasOps walkthrough on synthetic data: the overview flags five over-budget construction jobs, WO-001776 (a structural steel change order) opens with a 78% overrun risk, the cost chart shows the model flagged the job six weeks before spend passed the estimate, the record explains why, an escalate-to-superintendent action is approved and simulated, and Approvals has a pending material-shortage review on WO-003904. It then opens the Business Brain, a rotating 3D map of the tables, rules, model and documents behind the app, highlights the overrun rule, and shows the ontology: the Work Order object, its links, and WO-001776 read live from the API.",
         frameLabel: "atlasops · live demo",
       },
       primary: { label: "Live demo", href: atlasOpsApp, external: true },
@@ -176,9 +176,9 @@ export const projects: readonly Project[] = [
       { label: "API status", href: `${atlasOpsApi}/ready`, external: true },
     ],
     caseStudy: {
-      headline: "Catching over-budget work orders before the money is spent",
+      headline: "Catching over-budget construction jobs before the money is spent",
       intro:
-        "AtlasOps is a demo I built end to end to show how I would tackle a common operations problem: jobs that run over budget. It flags the risky work orders, explains why with sources, and lets a person approve or reject the next step. All of the data is synthetic. It contains no employer or customer data, and no real utility has used it.",
+        "AtlasOps is a demo I built end to end to show how I would tackle a common construction problem: jobs that run over budget. It flags the risky work orders, explains why with sources, and lets a person approve or reject the next step. All of the data is synthetic. It contains no employer or customer data, and no real contractor has used it.",
       facts: [
         { label: "Status", value: "Live demo, synthetic data" },
         { label: "Role", value: "Solo: data, ML, API, AI and frontend" },
@@ -187,7 +187,7 @@ export const projects: readonly Project[] = [
       ],
       problem: {
         customer:
-          "No real customer. The user is a fictional utility operations team, invented so the whole approach could be built and tested end to end.",
+          "No real customer. The user is a fictional general contractor's project team running several job sites, invented so the whole approach could be built and tested end to end.",
         problem:
           "Teams often find out a job went over budget after the money is spent. The demo shows which open work orders are likely to overrun, why, and lets someone record what they decided.",
         baseline:
@@ -222,7 +222,7 @@ export const projects: readonly Project[] = [
           {
             label: "Data",
             nodes: [
-              { title: "Synthetic generator", detail: "Reproducible work orders, assets, crews, costs", tone: "data" },
+              { title: "Synthetic generator", detail: "Reproducible job sites, work orders, crews, equipment, costs", tone: "data" },
               { title: "Supabase Postgres", detail: "Raw schema, least-privilege API role", tone: "data" },
             ],
           },
@@ -307,9 +307,9 @@ export const projects: readonly Project[] = [
         caveat: "The root cause is inferred from the evidence, not confirmed from Render's logs.",
       },
       gallery: [
-        { src: "/projects/atlasops/overview.png", alt: "AtlasOps overview: high-risk work orders, cost variance, ML ROC-AUC, a selected work order with predicted risk, and the work-order queue", caption: "Overview: risk, cost variance and the detection queue (synthetic data)", width: 1440, height: 900 },
-        { src: "/projects/atlasops/work-orders.png", alt: "AtlasOps work-order list with risk and variance columns", caption: "Work-order queue", width: 1440, height: 900 },
-        { src: "/projects/atlasops/analytics.png", alt: "AtlasOps analytics page with cost and risk charts", caption: "Analytics", width: 1440, height: 900 },
+        { src: "/projects/atlasops/overview.png", alt: "AtlasOps overview on synthetic construction data: five over-budget jobs ranked by how far they are over, each with scope, crew, spend against estimate and overrun risk, plus totals and model ROC-AUC", caption: "Overview: over-budget construction jobs ranked by overrun (synthetic data)", width: 1440, height: 900 },
+        { src: "/projects/atlasops/work-orders.png", alt: "AtlasOps work-order list for construction jobs with scope, crew, risk and variance", caption: "Work-order queue", width: 1440, height: 900 },
+        { src: "/projects/atlasops/analytics.png", alt: "AtlasOps analytics page: model quality, what goes with an overrun (material shortage, equipment condition, crew experience) and portfolio cost", caption: "Analytics", width: 1440, height: 900 },
         { src: "/projects/atlasops/evals.png", alt: "AtlasOps AI evaluation summary with offline and live results", caption: "Eval summary: 12 offline cases, 3 live cases", width: 1440, height: 900 },
       ],
       nextSteps: [
