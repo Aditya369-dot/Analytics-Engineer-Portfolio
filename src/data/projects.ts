@@ -163,7 +163,7 @@ export const projects: readonly Project[] = [
       ],
       video: {
         name: "atlasops-loop",
-        alt: "AtlasOps walkthrough on synthetic data: the overview flags five over-budget construction jobs, WO-001776 (a structural steel change order) opens with a 78% overrun risk, the cost chart shows the model flagged the job six weeks before spend passed the estimate, the record explains why, an escalate-to-superintendent action is approved and simulated, and Approvals has a pending material-shortage review on WO-003904. It then opens the Business Brain, a rotating 3D map of the tables, rules, model and documents behind the app, highlights the overrun rule, and shows the ontology: the Work Order object, its links, and WO-001776 read live from the API.",
+        alt: "AtlasOps walkthrough on synthetic data, recorded from the live demo: the overview flags the construction jobs running over budget, the Projects page compares budget with actual and forecast cost for each of the 12 projects and shows change orders, WO-001776 (structural steel at the Westfield Logistics Hub) opens with a 70% overrun risk and a cost chart showing the model flagged it six weeks before spend passed the estimate, and its approved $17,144 owner-request change order. Approvals has a pending material-shortage review on WO-003904. It then opens the Business Brain, a rotating 3D map of the tables, rules, model and documents behind the app, highlights the overrun rule, and shows the ontology: object types including Project, Change Order and Subcontractor, and WO-001776 read live from the API.",
         frameLabel: "atlasops · live demo",
       },
       primary: { label: "Live demo", href: atlasOpsApp, external: true },
