@@ -151,13 +151,13 @@ export const projects: readonly Project[] = [
     accent: "violet",
     visual: "construction",
     summary:
-      "AtlasOps: a construction operations analytics platform (demo on synthetic data) tracking job costs, change-order work, crew labor, materials and equipment, with estimate-vs-actual reporting on every work order across job sites. It flags jobs likely to go over budget, shows why, and lets a person approve the next step. No real contractor uses it.",
+      "AtlasOps: a construction operations analytics platform (demo on synthetic data) tracking job costs, change orders, crew labor and equipment, with budget-vs-actual reporting by project. It flags jobs likely to go over budget, shows why, and lets a person approve the next step. No real contractor uses it.",
     showcase: {
       name: "AtlasOps",
       kind: "Construction job-cost demo",
       outcome: "Flags construction jobs likely to go over budget, shows why, and lets a person approve the fix.",
       points: [
-        "Live on 5,000 synthetic work orders across 12 fictional job sites: job costs, crew labor, materials and equipment, estimate vs actual.",
+        "Live on 5,000 synthetic work orders across 12 fictional projects: job costs, change orders, subcontractors, crew labor and equipment, with budget vs actual by project.",
         "Risk model, cited AI investigations, an audited approval step and a Business Brain map with an ontology.",
         "Synthetic data only. No real contractor uses it.",
       ],
@@ -280,8 +280,8 @@ export const projects: readonly Project[] = [
       results: {
         stats: [
           { value: "5,000", label: "Work orders", note: "Synthetic, with about 30,000 prediction snapshots", synthetic: true },
-          { value: "0.745", label: "ROC-AUC, V1 model", note: "1,000-row hold-out. Recall 0.66, precision 0.45. Majority-class baseline accuracy 0.729", synthetic: true },
-          { value: "0.742", label: "ROC-AUC, live snapshots", note: "Shown in the app over historical snapshot predictions", synthetic: true },
+          { value: "0.761", label: "ROC-AUC, V1 model", note: "1,000-row hold-out. Recall 0.66, precision 0.47. Majority-class baseline accuracy 0.729. Up from 0.745 after adding change orders raised before work started, a pattern the generator plants on purpose", synthetic: true },
+          { value: "0.748", label: "ROC-AUC, live snapshots", note: "Shown in the app over historical snapshot predictions", synthetic: true },
           { value: "100%", label: "Offline eval checks", note: "12 synthetic cases: schema, citations, grounding, safety. Avg 924 tokens", synthetic: true },
           { value: "3 / 3", label: "Live eval cases passed", note: "Avg 1,137 tokens, p95 latency 10.2 s. A small sample, not a production guarantee", synthetic: true },
         ],
