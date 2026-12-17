@@ -157,9 +157,9 @@ function Showcase({ project, index }: { project: Project; index: number }) {
   return (
     <article
       aria-labelledby={`project-${project.slug}-title`}
-      className={`grid min-w-0 items-center gap-6 rounded-[var(--radius-panel)] border bg-panel/60 p-4 sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8 ${isDraft ? "border-dashed border-panel-border" : "border-panel-border"}`}
+      className={`grid min-w-0 gap-6 rounded-[var(--radius-panel)] border bg-panel/60 p-4 sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8 ${isDraft ? "border-dashed border-panel-border" : "border-panel-border"} ${showcase.breakdown ? "items-start" : "items-center"}`}
     >
-      <div className={`min-w-0 lg:col-span-7 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
+      <div className={`min-w-0 lg:col-span-7 ${index % 2 === 1 ? "lg:order-2" : ""} ${showcase.breakdown ? "lg:sticky lg:top-24" : ""}`}>
         <ShowcaseVisual project={project} />
       </div>
       <div className="min-w-0 lg:col-span-5">
@@ -172,6 +172,9 @@ function Showcase({ project, index }: { project: Project; index: number }) {
           {showcase.name}
         </h3>
         <p className="mt-3 text-lg leading-7 text-foreground/90">{showcase.outcome}</p>
+        {showcase.breakdown ? (
+          <ShowcaseBreakdown breakdown={showcase.breakdown} accentText={accent.text} />
+        ) : (
         <ul className="mt-4 space-y-1.5">
           {showcase.points.map((point) => (
             <li key={point} className="flex gap-2 text-sm leading-6 text-muted-foreground">
@@ -180,6 +183,7 @@ function Showcase({ project, index }: { project: Project; index: number }) {
             </li>
           ))}
         </ul>
+        )}
         {!isDraft && (
           <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${showcase.name} technologies`}>
             {project.tags.map((tag) => (
@@ -196,6 +200,56 @@ function Showcase({ project, index }: { project: Project; index: number }) {
         </div>
       </div>
     </article>
+  );
+}
+
+function ShowcaseBreakdown({
+  breakdown,
+  accentText,
+}: {
+  breakdown: NonNullable<Project["showcase"]["breakdown"]>;
+  accentText: string;
+}) {
+  const label = `font-display text-[0.625rem] font-semibold uppercase tracking-[0.16em] ${accentText}`;
+  return (
+    <div className="mt-5 space-y-4">
+      {breakdown.sections.map((section) => (
+        <div key={section.label}>
+          <p className={label}>{section.label}</p>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">{section.text}</p>
+        </div>
+      ))}
+      <div>
+        <p className={label}>How it works</p>
+        <dl className="mt-2 space-y-1.5">
+          {breakdown.stack.map((row) => (
+            <div key={row.label} className="grid grid-cols-[4.25rem_minmax(0,1fr)] items-start gap-2">
+              <dt className="pt-1 font-display text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">{row.label}</dt>
+              <dd className="flex flex-wrap gap-1.5">
+                {row.items.map((item) => (
+                  <span key={item} className="rounded-md border border-panel-border bg-panel-muted px-2 py-0.5 text-xs leading-5 text-foreground/85">
+                    {item}
+                  </span>
+                ))}
+                {row.note && <span className="self-center text-xs text-muted-foreground">{row.note}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div>
+        <p className={label}>Outcomes</p>
+        <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
+          {breakdown.outcomes.map((o) => (
+            <div key={o.label} className="rounded-lg border border-panel-border bg-panel-muted/60 px-3 py-2">
+              <dd className="font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{o.value}</dd>
+              <dd className="mt-0.5 text-xs leading-4 text-muted-foreground">{o.label}</dd>
+            </div>
+          ))}
+        </dl>
+        {breakdown.outcomesNote && <p className="mt-2 text-xs leading-5 text-muted-foreground">{breakdown.outcomesNote}</p>}
+      </div>
+    </div>
   );
 }
 
