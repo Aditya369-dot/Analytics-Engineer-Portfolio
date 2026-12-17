@@ -108,6 +108,16 @@ export type Project = {
      */
     video?: { name: string; alt: string; frameLabel: string };
     primary?: ProjectLink;
+    /**
+     * Optional breakdown shown instead of `points`: use case, goal, how it works and outcomes.
+     * Only projects that set it change layout; the rest keep the plain bullet list.
+     */
+    breakdown?: {
+      sections: readonly { label: string; text: string }[];
+      stack: readonly { label: string; items: readonly string[]; note?: string }[];
+      outcomes: readonly { value: string; label: string }[];
+      outcomesNote?: string;
+    };
   };
   tags: readonly string[];
   /** Links shown on the card and on the case-study page. */
@@ -167,6 +177,35 @@ export const projects: readonly Project[] = [
         frameLabel: "atlasops · live demo",
       },
       primary: { label: "Live demo", href: atlasOpsApp, external: true },
+      breakdown: {
+        sections: [
+          {
+            label: "Use case",
+            text: "For a general contractor's operations and finance team. Job cost overruns are often found after the money is spent, and change orders and crew labor aren't tied back to the project budget.",
+          },
+          {
+            label: "Goal",
+            text: "Catch jobs likely to overrun while there's still time, show budget vs actual and forecast cost for each project, and keep every follow-up behind a person's approval.",
+          },
+        ],
+        stack: [
+          { label: "Data", items: ["Python synthetic data generator", "Supabase Postgres", "dbt models"] },
+          { label: "ML", items: ["Logistic regression risk model", "Weekly risk scores per work order"] },
+          { label: "App", items: ["FastAPI API", "Next.js web app", "three.js Business Brain & Ontology"] },
+          { label: "AI", items: ["AI investigation: RAG + OpenAI"], note: "Offline on the public demo, available on request" },
+          { label: "Hosting", items: ["Vercel"] },
+        ],
+        outcomes: [
+          { value: "12", label: "Projects with budget vs actual and forecast cost" },
+          { value: "2,135", label: "Change orders tracked (1,638 approved)" },
+          { value: "16", label: "Subcontractors compared by cost and overrun rate" },
+          { value: "0.761", label: "ROC-AUC, risk model on a 1,000-job test set" },
+          { value: "70%", label: "Risk on WO-001776, flagged 6 weeks before it went over" },
+          { value: "$17,144", label: "Approved change order CO-00727 on WO-001776" },
+        ],
+        outcomesNote:
+          "Demo on synthetic data. The test data deliberately makes change orders more common on jobs that overran, so part of the 0.761 is a planted pattern, not proof of real-world accuracy.",
+      },
     },
     tags: ["Next.js", "FastAPI", "Supabase", "dbt", "ML", "RAG"],
     links: [
@@ -187,9 +226,9 @@ export const projects: readonly Project[] = [
       ],
       problem: {
         customer:
-          "No real customer. The user is a fictional general contractor's project team running several job sites, invented so the whole approach could be built and tested end to end.",
+          "No real customer. The user is a fictional general contractor's operations and finance team running several projects, invented so the whole approach could be built and tested end to end.",
         problem:
-          "Teams often find out a job went over budget after the money is spent. The demo shows which open work orders are likely to overrun, why, and lets someone record what they decided.",
+          "Teams often find out a job went over budget after the money is spent, and change orders and crew labor aren't tied back to the project budget. The demo shows which open work orders are likely to overrun, why, how each project's budget compares with actual and forecast cost, and lets someone record what they decided.",
         baseline:
           "The typical starting point is a periodic report of expensive work orders that someone checks by hand, with no shared record of the decision. This is an assumption for the demo, not a measured baseline.",
       },
@@ -202,9 +241,9 @@ export const projects: readonly Project[] = [
       ],
       deployed: {
         shipped: [
-          "A Next.js analyst app on Vercel: overview, work-order queue, investigations, approvals, analytics and eval pages.",
-          "A FastAPI service on Vercel with work-order, summary, risk and investigation endpoints, plus /health and /ready checks.",
-          "Supabase Postgres loaded with 5,000 synthetic work orders and about 30,000 prediction snapshots, behind a least-privilege API database role.",
+          "A Next.js analyst app on Vercel: overview, projects (budget vs actual by project), work-order queue with change orders, investigations, approvals, analytics with a subcontractor breakdown, and eval pages.",
+          "A FastAPI service on Vercel with work-order, summary, risk, change-order, project budget and subcontractor endpoints, plus /health and /ready checks.",
+          "Supabase Postgres loaded with 5,000 synthetic work orders, about 30,000 prediction snapshots, 12 projects, 2,135 change orders and 16 subcontractors, behind a least-privilege API database role.",
           "dbt staging, intermediate and mart models with tests, feeding both the API and the ML model.",
           "A scikit-learn logistic-regression model that scores significant cost-overrun risk as decision support.",
           "Grounded AI investigations with retrieval over synthetic notes (pgvector, at most three chunks) and citations, plus a read-only MCP server.",
@@ -222,7 +261,7 @@ export const projects: readonly Project[] = [
           {
             label: "Data",
             nodes: [
-              { title: "Synthetic generator", detail: "Reproducible job sites, work orders, crews, equipment, costs", tone: "data" },
+              { title: "Synthetic generator", detail: "Reproducible projects, job sites, work orders, change orders, subcontractors, crews, equipment, costs", tone: "data" },
               { title: "Supabase Postgres", detail: "Raw schema, least-privilege API role", tone: "data" },
             ],
           },
@@ -243,7 +282,7 @@ export const projects: readonly Project[] = [
           {
             label: "Decide",
             nodes: [
-              { title: "Next.js analyst app", detail: "Queue, investigation, analytics, evals" },
+              { title: "Next.js analyst app", detail: "Projects, queue, change orders, analytics, Business Brain" },
               { title: "Governed action", detail: "Propose → approve or reject → audited, simulated", tone: "human" },
             ],
           },
