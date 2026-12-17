@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 // so a proxy rewrite would break its asset URLs. Redirect (temporarily) until
 // the AtlasOps app sets NEXT_PUBLIC_BASE_PATH=/atlasops; then switch these to the
 // rewrites described in the AtlasOps repo's docs/deployment.md.
-const atlasOpsOrigin = "https://atlasops-utility-operational-intell.vercel.app";
+const atlasOpsOrigin = "https://atlasops-construction.vercel.app";
 
 const nextConfig: NextConfig = {
   async redirects() {

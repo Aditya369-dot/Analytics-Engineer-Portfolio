@@ -24,7 +24,7 @@ export const heroContent = {
   status: "Open to forward deployed roles and pilot projects",
   actions: {
     primary: { label: "See my work", href: "/#projects" },
-    secondary: { label: "AtlasOps live demo", href: "https://atlasops-utility-operational-intell.vercel.app" },
+    secondary: { label: "AtlasOps live demo", href: "https://atlasops-construction.vercel.app" },
   },
 } as const;
 
