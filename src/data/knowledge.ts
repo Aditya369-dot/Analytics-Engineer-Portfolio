@@ -126,7 +126,7 @@ export const knowledgeItems = [
     relatedIds: ["analytics-engineering", "rag", "python", "projects"],
     links: [
       { label: "AtlasOps case study", href: "/projects/atlasops", kind: "project" },
-      { label: "AtlasOps live demo", href: "https://atlasops-utility-operational-intell.vercel.app", kind: "external" },
+      { label: "AtlasOps live demo", href: "https://atlasops-construction.vercel.app", kind: "external" },
     ],
   },
   {

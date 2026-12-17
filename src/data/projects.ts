@@ -131,7 +131,7 @@ export const statusLabels: Record<ProjectStatus, string> = {
   "in-build": "In build",
 };
 
-const atlasOpsApp = "https://atlasops-utility-operational-intell.vercel.app";
+const atlasOpsApp = "https://atlasops-construction.vercel.app";
 const atlasOpsApi = "https://atlasops-api.vercel.app";
 const atlasOpsRepo = "https://github.com/Aditya369-dot/-Atlasops-Utility-Operational-Intelligence-";
 
