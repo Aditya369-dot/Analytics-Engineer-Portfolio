@@ -109,14 +109,14 @@ export type Project = {
     video?: { name: string; alt: string; frameLabel: string };
     primary?: ProjectLink;
     /**
-     * Optional breakdown shown instead of `points`: use case, goal, how it works and outcomes.
+     * Optional compact breakdown shown instead of `points`: problem, stack and AI use case.
      * Only projects that set it change layout; the rest keep the plain bullet list.
      */
     breakdown?: {
-      sections: readonly { label: string; text: string }[];
-      stack: readonly { label: string; items: readonly string[]; note?: string }[];
-      outcomes: readonly { value: string; label: string }[];
-      outcomesNote?: string;
+      problem: string;
+      stack: readonly string[];
+      ai: string;
+      note?: string;
     };
   };
   tags: readonly string[];
@@ -178,33 +178,11 @@ export const projects: readonly Project[] = [
       },
       primary: { label: "Live demo", href: atlasOpsApp, external: true },
       breakdown: {
-        sections: [
-          {
-            label: "Use case",
-            text: "For a general contractor's operations and finance team. Job cost overruns are often found after the money is spent, and change orders and crew labor aren't tied back to the project budget.",
-          },
-          {
-            label: "Goal",
-            text: "Catch jobs likely to overrun while there's still time, show budget vs actual and forecast cost for each project, and keep every follow-up behind a person's approval.",
-          },
-        ],
-        stack: [
-          { label: "Data", items: ["Python synthetic data generator", "Supabase Postgres", "dbt models"] },
-          { label: "ML", items: ["Logistic regression risk model", "Weekly risk scores per work order"] },
-          { label: "App", items: ["FastAPI API", "Next.js web app", "three.js Business Brain & Ontology"] },
-          { label: "AI", items: ["AI investigation: RAG + OpenAI"], note: "Offline on the public demo, available on request" },
-          { label: "Hosting", items: ["Vercel"] },
-        ],
-        outcomes: [
-          { value: "12", label: "Projects with budget vs actual and forecast cost" },
-          { value: "2,135", label: "Change orders tracked (1,638 approved)" },
-          { value: "16", label: "Subcontractors compared by cost and overrun rate" },
-          { value: "0.761", label: "ROC-AUC, risk model on a 1,000-job test set" },
-          { value: "70%", label: "Risk on WO-001776, flagged 6 weeks before it went over" },
-          { value: "$17,144", label: "Approved change order CO-00727 on WO-001776" },
-        ],
-        outcomesNote:
-          "Demo on synthetic data. The test data deliberately makes change orders more common on jobs that overran, so part of the 0.761 is a planted pattern, not proof of real-world accuracy.",
+        problem:
+          "Construction job-cost overruns are often found after the money is spent, because change orders and crew labor aren't tied back to the project budget. AtlasOps flags overrun risk early and routes the next step through a person's approval.",
+        stack: ["Python", "Supabase Postgres", "dbt", "Logistic Regression", "FastAPI", "Next.js", "Three.js", "Vercel"],
+        ai: "A RAG + OpenAI investigation explains why a job is flagged, using work-order and change-order context, and drafts a recommended fix for a person to approve. The live AI assistant is offline on the public demo and available on request.",
+        note: "Synthetic-data demo. No employer or customer data, and no real contractor has used it.",
       },
     },
     tags: ["Next.js", "FastAPI", "Supabase", "dbt", "ML", "RAG"],
