@@ -154,12 +154,15 @@ function Showcase({ project, index }: { project: Project; index: number }) {
     ? showcase.primary ? [showcase.primary] : [caseStudy]
     : [caseStudy, ...(showcase.primary ? [showcase.primary] : []), ...(github ? [github] : [])];
 
+  const compact = Boolean(showcase.breakdown);
+
   return (
     <article
+      id={`project-${project.slug}`}
       aria-labelledby={`project-${project.slug}-title`}
-      className={`grid min-w-0 gap-6 rounded-[var(--radius-panel)] border bg-panel/60 p-4 sm:p-6 lg:grid-cols-12 lg:gap-10 lg:p-8 ${isDraft ? "border-dashed border-panel-border" : "border-panel-border"} ${showcase.breakdown ? "items-start" : "items-center"}`}
+      className={`grid min-w-0 rounded-[var(--radius-panel)] border bg-panel/60 lg:grid-cols-12 ${isDraft ? "border-dashed border-panel-border" : "border-panel-border"} ${compact ? "items-center gap-4 p-4 sm:gap-5 sm:p-5 lg:gap-8 lg:p-5" : "items-center gap-6 p-4 sm:p-6 lg:gap-10 lg:p-8"}`}
     >
-      <div className={`min-w-0 lg:col-span-7 ${index % 2 === 1 ? "lg:order-2" : ""} ${showcase.breakdown ? "lg:sticky lg:top-24" : ""}`}>
+      <div className={`min-w-0 lg:col-span-7 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
         <ShowcaseVisual project={project} />
       </div>
       <div className="min-w-0 lg:col-span-5">
@@ -168,10 +171,10 @@ function Showcase({ project, index }: { project: Project; index: number }) {
           <StatusBadge status={project.status} />
           <span className="font-display text-[0.625rem] uppercase tracking-[0.16em] text-muted-foreground">{showcase.kind}</span>
         </div>
-        <h3 id={`project-${project.slug}-title`} className="mt-3 font-display text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
+        <h3 id={`project-${project.slug}-title`} className={`font-display font-semibold tracking-[-0.04em] text-foreground ${compact ? "mt-2 text-2xl sm:text-3xl" : "mt-3 text-3xl sm:text-4xl"}`}>
           {showcase.name}
         </h3>
-        <p className="mt-3 text-lg leading-7 text-foreground/90">{showcase.outcome}</p>
+        <p className={`text-foreground/90 ${compact ? "mt-2 text-base leading-6" : "mt-3 text-lg leading-7"}`}>{showcase.outcome}</p>
         {showcase.breakdown ? (
           <ShowcaseBreakdown breakdown={showcase.breakdown} accentText={accent.text} />
         ) : (
@@ -184,7 +187,7 @@ function Showcase({ project, index }: { project: Project; index: number }) {
           ))}
         </ul>
         )}
-        {!isDraft && (
+        {!isDraft && !compact && (
           <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${showcase.name} technologies`}>
             {project.tags.map((tag) => (
               <li key={tag} className="rounded-md border border-panel-border bg-panel-muted px-2.5 py-1 font-display text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">
@@ -193,7 +196,7 @@ function Showcase({ project, index }: { project: Project; index: number }) {
             ))}
           </ul>
         )}
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className={`flex flex-wrap gap-3 ${compact ? "mt-4" : "mt-6"}`}>
           {actions.map((link, i) => (
             <ActionLink key={link.label} link={link} primary={i === 0} />
           ))}
@@ -212,43 +215,26 @@ function ShowcaseBreakdown({
 }) {
   const label = `font-display text-[0.625rem] font-semibold uppercase tracking-[0.16em] ${accentText}`;
   return (
-    <div className="mt-5 space-y-4">
-      {breakdown.sections.map((section) => (
-        <div key={section.label}>
-          <p className={label}>{section.label}</p>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">{section.text}</p>
-        </div>
-      ))}
+    <div className="mt-3 space-y-2.5">
       <div>
-        <p className={label}>How it works</p>
-        <dl className="mt-2 space-y-1.5">
-          {breakdown.stack.map((row) => (
-            <div key={row.label} className="grid grid-cols-[4.25rem_minmax(0,1fr)] items-start gap-2">
-              <dt className="pt-1 font-display text-[0.625rem] uppercase tracking-[0.1em] text-muted-foreground">{row.label}</dt>
-              <dd className="flex flex-wrap gap-1.5">
-                {row.items.map((item) => (
-                  <span key={item} className="rounded-md border border-panel-border bg-panel-muted px-2 py-0.5 text-xs leading-5 text-foreground/85">
-                    {item}
-                  </span>
-                ))}
-                {row.note && <span className="self-center text-xs text-muted-foreground">{row.note}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <p className={label}>Problem</p>
+        <p className="mt-1 text-sm leading-5 text-muted-foreground">{breakdown.problem}</p>
       </div>
       <div>
-        <p className={label}>Outcomes</p>
-        <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-          {breakdown.outcomes.map((o) => (
-            <div key={o.label} className="rounded-lg border border-panel-border bg-panel-muted/60 px-3 py-2">
-              <dd className="font-display text-xl font-semibold tracking-[-0.02em] text-foreground">{o.value}</dd>
-              <dd className="mt-0.5 text-xs leading-4 text-muted-foreground">{o.label}</dd>
-            </div>
+        <p className={label}>Tech stack</p>
+        <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-label="AtlasOps tech stack">
+          {breakdown.stack.map((item) => (
+            <li key={item} className="rounded-md border border-panel-border bg-panel-muted px-2 py-0.5 text-xs leading-5 text-foreground/85">
+              {item}
+            </li>
           ))}
-        </dl>
-        {breakdown.outcomesNote && <p className="mt-2 text-xs leading-5 text-muted-foreground">{breakdown.outcomesNote}</p>}
+        </ul>
       </div>
+      <div>
+        <p className={label}>AI use case</p>
+        <p className="mt-1 text-sm leading-5 text-muted-foreground">{breakdown.ai}</p>
+      </div>
+      {breakdown.note && <p className="text-xs leading-5 text-muted-foreground">{breakdown.note}</p>}
     </div>
   );
 }
