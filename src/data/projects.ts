@@ -362,6 +362,13 @@ export const projects: readonly Project[] = [
         frameLabel: "snapdispatch · AI concept demo",
       },
       primary: { label: "Demo on request", href: demoRequest },
+      breakdown: {
+        problem:
+          "Small trucking companies run dispatch over phone calls, texts, and paper receipts. Loads get missed, drivers don't have a clear next step, and paperwork is hard to chase down. SnapDispatch gives owners one place to assign loads, and drivers a bilingual English/Spanish mobile app for their next step and paperwork.",
+        stack: ["Next.js", "TypeScript", "Supabase Postgres", "Private Storage", "Vercel"],
+        ai: "The preview is a concept demo: AI ranks and assigns loads, reads fuel receipts and signed proofs of delivery, and drafts invoices and weekly profit updates. That dispatch assistant is not live in the pilot.",
+        note: "Live pilot with a local trucking company, in English and Spanish. Outcomes are not measured yet.",
+      },
     },
     tags: ["Next.js", "Supabase", "Vercel", "Mobile-first", "EN / ES"],
     links: [

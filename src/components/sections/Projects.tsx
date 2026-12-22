@@ -176,7 +176,7 @@ function Showcase({ project, index }: { project: Project; index: number }) {
         </h3>
         <p className={`text-foreground/90 ${compact ? "mt-2 text-base leading-6" : "mt-3 text-lg leading-7"}`}>{showcase.outcome}</p>
         {showcase.breakdown ? (
-          <ShowcaseBreakdown breakdown={showcase.breakdown} accentText={accent.text} />
+          <ShowcaseBreakdown breakdown={showcase.breakdown} accentText={accent.text} name={showcase.name} />
         ) : (
         <ul className="mt-4 space-y-1.5">
           {showcase.points.map((point) => (
@@ -209,9 +209,11 @@ function Showcase({ project, index }: { project: Project; index: number }) {
 function ShowcaseBreakdown({
   breakdown,
   accentText,
+  name,
 }: {
   breakdown: NonNullable<Project["showcase"]["breakdown"]>;
   accentText: string;
+  name: string;
 }) {
   const label = `font-display text-[0.625rem] font-semibold uppercase tracking-[0.16em] ${accentText}`;
   return (
@@ -222,7 +224,7 @@ function ShowcaseBreakdown({
       </div>
       <div>
         <p className={label}>Tech stack</p>
-        <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-label="AtlasOps tech stack">
+        <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-label={`${name} tech stack`}>
           {breakdown.stack.map((item) => (
             <li key={item} className="rounded-md border border-panel-border bg-panel-muted px-2 py-0.5 text-xs leading-5 text-foreground/85">
               {item}
